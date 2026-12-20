@@ -4,6 +4,7 @@ import { Lang, LocalizedLink } from "../components/LanguageControl";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { studioManifesto } from "../manifesto-data";
+import { homeManifesto } from "../home-manifesto-data";
 import { localizedAlternates, siteUrl } from "../site-config";
 import styles from "./about.module.css";
 
@@ -139,7 +140,7 @@ export default function AboutPage() {
             <div className={styles.actions}>
               <LocalizedLink href="/resume"><Lang zh="查看履歷" en="VIEW RESUME" /><span aria-hidden="true">↗</span></LocalizedLink>
               <LocalizedLink href="/products"><Lang zh="查看系統作品" en="EXPLORE SYSTEMS" /><span aria-hidden="true">→</span></LocalizedLink>
-              <a href="mailto:ken0963521@gmail.com?subject=%E6%B2%89%E9%9D%9C%E6%B5%81%E6%B4%BE%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88"><Lang zh="合作聯絡" en="CONTACT" /></a>
+              <a href="mailto:wenyao@silentschool.studio?subject=%E6%B2%89%E9%9D%9C%E6%B5%81%E6%B4%BE%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88"><Lang zh="合作聯絡" en="CONTACT" /></a>
             </div>
           </div>
         </section>
@@ -158,9 +159,8 @@ export default function AboutPage() {
           </div>
           <figure className={styles.manifestoStatement}>
             <blockquote>
-              <p className={styles.manifestoLead}><Lang zh={studioManifesto.zh.lead} en={studioManifesto.en.lead} /></p>
-              <p><Lang zh={studioManifesto.zh.reason} en={studioManifesto.en.reason} /></p>
-              <p><Lang zh={studioManifesto.zh.method} en={studioManifesto.en.method} /></p>
+              <p className={styles.manifestoLead}><Lang {...homeManifesto.lead} /></p>
+              {homeManifesto.paragraphs.map((paragraph, index) => <p key={index}><Lang {...paragraph} /></p>)}
               <p><Lang zh={studioManifesto.zh.analogy} en={studioManifesto.en.analogy} /></p>
             </blockquote>
             <figcaption><Lang zh="許文耀／沈耀888π・沉靜流派工作室" en="WEN-YAO HSU / SHEN-YAO 888π · SERENE SCHOOL STUDIO" /></figcaption>
@@ -315,7 +315,7 @@ export default function AboutPage() {
             <h2><Lang zh="從可查證的作品開始對話。" en="START WITH WORK THAT CAN BE VERIFIED." /></h2>
           </div>
           <div>
-            <a href="mailto:ken0963521@gmail.com?subject=%E6%B2%89%E9%9D%9C%E6%B5%81%E6%B4%BE%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88"><Lang zh="寄送合作郵件" en="SEND AN EMAIL" /><span aria-hidden="true">→</span></a>
+            <a href="mailto:wenyao@silentschool.studio?subject=%E6%B2%89%E9%9D%9C%E6%B5%81%E6%B4%BE%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88"><Lang zh="寄送合作郵件" en="SEND AN EMAIL" /><span aria-hidden="true">→</span></a>
             <LocalizedLink href="/works"><Lang zh="瀏覽創作" en="VIEW CREATIVE WORK" /><span aria-hidden="true">↗</span></LocalizedLink>
           </div>
         </section>

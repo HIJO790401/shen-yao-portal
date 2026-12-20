@@ -23,7 +23,7 @@ export function useLocale() {
 }
 
 export function localizeHref(href: string, locale: Locale) {
-  if (/^(https?:|mailto:|tel:|#)/.test(href)) return href;
+  if (href.startsWith("/media/") || /^(https?:|mailto:|tel:|#)/.test(href)) return href;
   const clean = href.startsWith("/") ? href : `/${href}`;
   const parts = clean.split("/").filter(Boolean);
   if (parts[0] === "zh" || parts[0] === "en") parts.shift();

@@ -37,11 +37,19 @@ export function SiteFooter() {
         <div className={styles.footerExternal}>
           <a href="https://github.com/HIJO790401" target="_blank" rel="noreferrer">GITHUB ↗</a>
           <a href="https://vocus.cc/salon/hijo19900401/room/hijo1990" target="_blank" rel="noreferrer">VOCUS ↗</a>
-          <a href="https://ai-arts.org/author/shen-yao/" target="_blank" rel="noreferrer">AI-ARTS ↗</a>
-          <a href="mailto:ken0963521@gmail.com?subject=%E6%B2%89%E9%9D%9C%E6%B5%81%E6%B4%BE%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88"><Lang zh="合作聯絡" en="CONTACT" /> →</a>
+          <a href="https://ai-arts.org/artists/shen-yao-888" target="_blank" rel="noreferrer">AI-ARTS ↗</a>
+          <a href="mailto:wenyao@silentschool.studio?subject=%E6%B2%89%E9%9D%9C%E6%B5%81%E6%B4%BE%E5%B7%A5%E4%BD%9C%E5%AE%A4%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88"><Lang zh="合作聯絡" en="CONTACT" /> →</a>
           <Link href="/studio"><Lang zh="站主編輯台" en="OWNER STUDIO" /> →</Link>
         </div>
       </div>
+
+      <p className={styles.footerIdentity}>
+        <Lang
+          zh="正式名稱：沉靜流派工作室（SERENE SCHOOL STUDIO）。silentschool.studio 與既有 silentschool 網路識別均屬同一工作室，由許文耀／沈耀888π負責，並非另一個機構。"
+          en="Official name: SERENE SCHOOL STUDIO (沉靜流派工作室). silentschool.studio and existing silentschool web identifiers refer to this same independent studio, led by Wen-Yao Hsu / Shen-Yao 888π—not a separate organization."
+        />
+        {" "}<Lang zh="合作聯絡：" en="Collaboration: " /><a href="mailto:wenyao@silentschool.studio">wenyao@silentschool.studio</a>
+      </p>
 
       <div className={styles.footerBottom}>
         <p>© 2026 <Lang zh="沉靜流派工作室" en="SERENE SCHOOL STUDIO" /></p>

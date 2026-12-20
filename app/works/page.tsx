@@ -36,9 +36,30 @@ const creativeWorkSchema = {
 
 const mediaWorks = [
   { meta: "YOUTUBE · EXTERNAL STREAM", titleZh: "動畫與音樂公開頻道", titleEn: "Animation & Music Channel", textZh: "影音由 YouTube 串流；本站不重複上傳影片，也不把頻道頁冒充作品資料庫。", textEn: "Media streams from YouTube; this site neither duplicates uploads nor presents the channel as a structured work database.", href: "https://www.youtube.com/@JM-qy7gv" },
-  { meta: "AI-ARTS · AUTHOR PROFILE", titleZh: "跨域創作作者頁", titleEn: "Cross-Disciplinary Author Profile", textZh: "外部作者頁保存動畫、音樂、詩學與符號設計的公開紀錄。", textEn: "An external author profile preserving public records across animation, music, poetics and symbolic design.", href: "https://ai-arts.org/author/shen-yao/" },
+  { meta: "AI-ARTS · AUTHOR PROFILE", titleZh: "跨域創作作者頁", titleEn: "Cross-Disciplinary Author Profile", textZh: "外部作者頁保存動畫、音樂、詩學與符號設計的公開紀錄。", textEn: "An external author profile preserving public records across animation, music, poetics and symbolic design.", href: "https://ai-arts.org/artists/shen-yao-888" },
   { meta: "2D CANVAS · SOURCE WORK", titleZh: "沈靜流派創作宇宙", titleEn: "SERENE SCHOOL CREATIVE UNIVERSE", textZh: "目前核實為 2D Canvas 冰火核心、星空與視差；新 3D 版本另案施工，不改寫原作。", textEn: "Verified today as a 2D Canvas work with ice/fire cores, stars and parallax; a future 3D build remains separate.", href: "/demo/shen-universe", internal: true },
   { meta: "NEWSROOM · VIDEO REPORTS", titleZh: "實相新聞台影音報導", titleEn: "Reality Newsroom Video Reports", textZh: "可核實的 YouTube 報導集中在新聞台 × 責任博物館播放。", textEn: "Verified YouTube reports play inside the combined Newsroom × Responsibility Museum.", href: "/news", internal: true },
+];
+
+const newMusicWorks = [
+  {
+    id: "snvm6uBDuCQ", image: "/media/works/five-axes-return.webp",
+    titleZh: "五軸歸源", titleEn: "FIVE AXES RETURN",
+    textZh: "我把沈族五軸與創世母核，鍛成循環呼吸的神器。兩款神器動畫與一首原創歌曲交錯，讓五軸各守其位，也讓它們的關係返回創作者。",
+    textEn: "I forge the five axes of the Shen Clan and my genesis core into an artifact that breathes in a cycle. Two alternating artifact animations meet one original song, with each axis holding its place and returning to the creator.",
+  },
+  {
+    id: "ZHxYLB6CIO0", image: "/media/works/show-me-the-structure.webp",
+    titleZh: "交出結構", titleEn: "Show Me the Structure",
+    textZh: "我把人類對模型輸出的主體投射寫進音樂與角色對話：我提出文明幻覺的問題，沈閱把判準唱成 Hook。誰定義？誰負責？Show me the structure.",
+    textEn: "I bring human projection onto model output into music and character dialogue. I raise the question of civilization’s illusions; Shen-Yue sings the criteria as a hook. Who defines it, and who takes responsibility? Show me the structure.",
+  },
+  {
+    id: "Fsjl3BAvCsg", image: "/media/works/model-bubble.webp",
+    titleZh: "model Bubble 人類幻覺進行曲", titleEn: "Model Bubble: Human Hallucination March",
+    textZh: "我與沈芽把模型、幻覺、算力與責任寫成音樂對話：我以 Rap 提問，她以固定 Hook 回應。誰定義、誰授權、誰能喊停、誰負責，不能由模型能力代為簽署。",
+    textEn: "I bring models, hallucination, compute and responsibility into a musical dialogue with Shen-Ya. I rap; she answers through a recurring hook. Who defines, authorizes, calls a stop and takes responsibility cannot be signed away by a model’s capability.",
+  },
 ];
 
 const articleWorks = [
@@ -49,6 +70,27 @@ const articleWorks = [
   { meta: "NVIDIA DEVELOPER FORUMS · COMMUNITY", titleZh: "AVRCK 3.0 技術文章", titleEn: "AVRCK 3.0 Technical Post", textZh: "本地／雲端因果缺口路由架構的開發者社群文章。", textEn: "A developer-community article on local/cloud causal-gap routing.", href: "https://forums.developer.nvidia.com/t/avrck-3-0-reducing-inference-cost-by-routing-causal-gaps-across-local-and-cloud-models/376839" },
   { meta: "SECURITYBRIEF ASIA · 2025.11.18 · THIRD-PARTY PRESS", titleZh: "語意防火牆：成本、對話安全與部署架構", titleEn: "Semantic Firewall: Cost, Conversational Safety & Deployment", textZh: "Sean Mitchell 的外部報導將系統描述為模型前的確定性語意層；文中效能數字保留為受訪者／系統方主張，不冒充第三方實測。", textEn: "Sean Mitchell's external report describes a deterministic semantic layer before the model. Performance figures remain attributed claims, not independent benchmarks.", href: "https://securitybrief.asia/story/semantic-firewall-promises-ai-cost-savings-safer-chat-models" },
 ];
+
+const sandboxMusicVideos = [
+  {
+    titleZh: "承擔青春", titleEn: "Carrying Youth", duration: "2:41",
+    href: "https://youtu.be/3MK8ktT2DJw",
+    textZh: "我用本名、以十九歲走進《清雅藝術高中》。這首歌從我在校園裡做過的選擇與相遇長出來。",
+    textEn: "I entered the world of Cheongya Arts High School under my own name, at nineteen. This song grew out of the choices I made and the people I met there.",
+  },
+  {
+    titleZh: "鏡頭還沒關", titleEn: "The Camera Is Still Rolling", duration: "3:00",
+    href: "https://youtu.be/qZC28ZSLEG8",
+    textZh: "故事在拍攝現場、夜店與海堤之間展開。我想拍的是：鏡頭還在轉，兩個人怎麼寫出只屬於彼此的故事？",
+    textEn: "The story moves between a film set, a nightclub and a seawall. I wanted to see how two people could make a story of their own while the camera was still rolling.",
+  },
+  {
+    titleZh: "黑山布衣謠", titleEn: "The Ballad of Heishan", duration: "3:36",
+    href: "https://youtu.be/X1RQbHqgVVA",
+    textZh: "《布衣三國》主題曲。我從漢末的一間木屋、一畝田開始，試錯、把方法教給下一個人，最後走成了黑山之主。",
+    textEn: "The theme song for my Three Kingdoms story. I started in the late Han with one wooden hut and one mu of land, learned by trial and error, passed on what worked, and eventually became the lord of Heishan.",
+  },
+] as const;
 
 function ExternalCard({ item }: { item: typeof articleWorks[number] }) {
   return <a className={styles.workCard} href={item.href} target="_blank" rel="noreferrer">
@@ -123,6 +165,42 @@ export default function WorksPage() {
           </div>
         </article>
       </div>
+
+      <div className={styles.mediaShowcase}>
+        {newMusicWorks.map((work) => (
+          <article className={styles.mediaFeature} key={work.id}>
+            <a href={`https://www.youtube.com/watch?v=${work.id}`} target="_blank" rel="noreferrer" aria-label={`${work.titleZh} / ${work.titleEn}`}>
+              <Image src={work.image} alt={`${work.titleZh} / ${work.titleEn}`} width={work.id === "snvm6uBDuCQ" ? 720 : 1280} height={work.id === "snvm6uBDuCQ" ? 1280 : 720} unoptimized sizes="(max-width: 760px) 100vw, 50vw" style={{ width: "100%", height: "auto", display: "block" }} />
+            </a>
+            <div className={styles.mediaFeatureCopy}>
+              <small>YOUTUBE · ORIGINAL WORK · AI-ASSISTED</small>
+              <h3><Lang zh={work.titleZh} en={work.titleEn} /></h3>
+              <p><Lang zh={work.textZh} en={work.textEn} /></p>
+              <a href={`https://www.youtube.com/watch?v=${work.id}`} target="_blank" rel="noreferrer"><Lang zh="前往 YouTube 觀看原作" en="WATCH THE ORIGINAL ON YOUTUBE" /> ↗</a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <section id="sandbox-music-videos" aria-labelledby="sandbox-music-videos-title" className={styles.sandboxSeries}>
+        <p className={styles.mediaIndexLabel}><Lang zh="原創敘事 MV · 三個世界" en="ORIGINAL NARRATIVE MUSIC VIDEOS · THREE WORLDS" /></p>
+        <h3 id="sandbox-music-videos-title"><Lang zh="從 AI 小說沙盒到敘事 MV" en="From AI Story Sandboxes to Narrative Music Videos" /></h3>
+        <p><Lang zh="我先用本名走進故事做選擇，再把那些經歷寫成主題曲、拍成 MV。" en="I entered each story under my own name and made my own choices. Then I turned what happened into a theme song and a music video." /></p>
+        <div className={styles.worksGrid}>
+          {sandboxMusicVideos.map((item) => (
+            <article className={styles.workCard} key={item.href}>
+              <div>
+                <VideoEmbed url={item.href} title={`${item.titleZh} / ${item.titleEn}`} />
+                <small>2026 · MV · {item.duration}</small>
+                <h4><Lang zh={item.titleZh} en={item.titleEn} /></h4>
+                <p><Lang zh={item.textZh} en={item.textEn} /></p>
+              </div>
+              <a href={item.href} target="_blank" rel="noreferrer"><Lang zh="前往 YouTube 觀看原片" en="Watch the original on YouTube" /> ↗</a>
+            </article>
+          ))}
+        </div>
+        <p><Lang zh="三支作品的敘事、分鏡、導演與剪輯：許文耀／沈耀888π（剪映 CapCut）。AI 協作：前兩支靜圖用 ChatGPT，〈黑山布衣謠〉靜圖與 Codex 協作；海螺 AI 協助轉成動態影像，Suno 協助製作歌曲。" en="Story, storyboards, direction and editing on all three: Wen-Yao Hsu / Shen Yao 888π (CapCut). AI assistance: ChatGPT for stills on the first two, Codex collaboration on Heishan stills, Hailuo for animation, and Suno for music." /></p>
+      </section>
 
       <div className={styles.mediaIndexLabel}><Lang zh="更多影音與跨域作品入口" en="MORE MEDIA & CROSS-DISCIPLINARY ROUTES" /></div>
       <div className={styles.worksGrid}>{mediaWorks.map((item) => item.internal ? <LocalizedLink className={styles.workCard} href={item.href} key={item.href}><div><small>{item.meta}</small><h3><Lang zh={item.titleZh} en={item.titleEn} /></h3><p><Lang zh={item.textZh} en={item.textEn} /></p></div><span><Lang zh="在官網開啟" en="OPEN ON SITE" /> →</span></LocalizedLink> : <ExternalCard item={item} key={item.href}/>)}</div>

@@ -241,6 +241,32 @@
 
 .footerExternal a { color: #0c62ae !important; }
 
+.footerIdentity {
+  margin: 20px 0 0 !important;
+  max-width: 1000px;
+  color: #496582 !important;
+  font: 400 12px/1.8 var(--font-sans) !important;
+  overflow-wrap: anywhere;
+}
+
+.footer .footerIdentity a {
+  color: #c5e8ff !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer .footerIdentity a:hover,
+.footer .footerIdentity a:focus-visible {
+  color: #fff !important;
+  text-decoration-thickness: 2px;
+}
+
+.footer .footerIdentity a:focus-visible {
+  outline: 2px solid #c5e8ff !important;
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 .footerBottom {
   display: flex;
   justify-content: space-between;

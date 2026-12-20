@@ -74,3 +74,27 @@
 @media (max-width: 1100px) { .heroGrid,.relationSection { grid-template-columns: 1fr; }.systemMap { max-width: 850px; }.relationIntro { position: static; }.stageGrid { grid-template-columns: repeat(4,1fr); }.flow>header,.scenarios>header,.demo>header,.boundary>div:first-child { grid-template-columns: 1fr; }.demo>header>p:last-child { grid-column: auto; } }
 @media (max-width: 720px) { .hero { min-height: 0; padding: 115px 20px 70px; }.heroCopy h1 { font-size: 51px; }.decree { font-size: 24px; }.actions { flex-direction: column; }.actions a { width: 100%; }.systemMap { padding: 16px; border-radius: 25px; }.mapHeader { flex-direction: column; }.mapRail { grid-template-columns: 1fr; gap: 7px; padding: 28px 0; }.mapRail>div,.mapRail .firewallNode { min-height: 92px; }.mapRail>i { transform: rotate(90deg); justify-self: center; }.stageGrid { grid-template-columns: 1fr; }.stageGrid article { min-height: 0; }.stageGrid small { min-height: 0; margin-top: 24px; }.relationSection,.flow,.scenarios,.demo,.boundary { padding: 80px 20px; }.relationMatrix article { grid-template-columns: 34px 1fr; padding: 22px 0; }.relationMatrix article>b { grid-column: 2; width: fit-content; }.scenarioGrid,.boundaryGrid { grid-template-columns: 1fr; }.scenarioGrid article { min-height: 330px; }.scenarioGrid h3 { margin-top: 55px; }.boundaryGrid article { min-height: 220px; }.boundaryGrid p { margin-top: 45px; }.evidenceActions { flex-direction: column; }.evidenceActions a { text-align: center; } }
 @media (prefers-reduced-motion: reduce) { .page * { scroll-behavior: auto !important; } }
+
+.heroCopy .runtime {font-size:1rem;font-weight:700;color:var(--green);margin:1rem 0}
+.actions a,.evidenceActions a {font-size:.9rem;letter-spacing:normal;line-height:1.35;overflow-wrap:anywhere}
+.boundaryGrid p,.disclosure {font-size:1rem;line-height:1.75;color:#c3d8d3}
+.boundaryGrid p {margin:2rem 0 0}
+.boundaryGrid span,.mapBoundary {font-size:.875rem;line-height:1.5}
+.disclosure {margin-top:2rem}
+.evidenceActions a:first-child {background:#c6f2df;color:#073b33}
+
+.heroCopy h1 {font-size:clamp(2.4rem,5vw,5.4rem);line-height:1.1;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:anywhere}
+.lead,.stageGrid p,.scenarioGrid p,.demo>header>p:last-child {font-size:1rem}
+.flow h2,.scenarios h2,.demo>header h2,.boundary h2,.relationIntro h2 {line-height:1.16;overflow-wrap:anywhere;text-wrap:balance}
+.hero {min-height:0;padding-block:clamp(7rem,9vw,9rem) 4.5rem}
+.owner,.actions {margin-top:1rem}
+.actions a,.evidenceActions a {letter-spacing:normal;text-transform:none}
+
+
+/* SF-07 enhanced edition: keep bilingual case cards readable at narrow widths. */
+.upgrade > header > p:last-child { grid-column: 1 / -1; font: inherit; line-height: 1.65; color: inherit; letter-spacing: normal; }
+.upgrade .scenarioGrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.upgrade .scenarioGrid article { min-height: 0; }
+.upgrade .scenarioGrid h3 { margin: 1rem 0 .6rem; font-size: clamp(1.3rem, 3vw, 2rem); }
+.upgrade .scenarioGrid p, .upgrade > p { font-size: 1rem; overflow-wrap: anywhere; }
+.upgrade > p { max-width: 70ch; margin: 1.5rem 0 0; line-height: 1.65; }

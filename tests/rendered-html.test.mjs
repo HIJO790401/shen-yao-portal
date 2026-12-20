@@ -326,7 +326,7 @@ test("publishes the verified SCBKR Microsoft Store entry without changing AICC o
   assert.equal((films.match(/storeUrl:/g) ?? []).length, 1, "SCBKR is the only film record with a Store value");
   assert.equal((films.match(/status: "deferred"/g) ?? []).length, 1);
   assert.match(resume, /OFFICIAL DISTRIBUTION · MICROSOFT STORE/);
-  assert.match(resume, /dateModified: "2026-09-26"/);
+  assert.match(resume, /dateModified: "2026-12-01"/);
   assert.match(localizedResume, /SCBKR Windows application on Microsoft Store/);
   assert.match(localeLayout, /SCBKR Windows application on Microsoft Store/);
   assert.match(llms, /SCBKR Windows application/);
@@ -411,7 +411,7 @@ test("publishes a bilingual source-labelled living resume and removes the legacy
   assert.match(resume, /不虛構公司登記、團隊規模、學位、專利、獎項、客戶、採用或合作關係/);
   assert.match(resume, /getProfileSchema/);
   assert.match(resume, /inLanguage: language/);
-  assert.match(resume, /dateModified: "2026-09-26"/);
+  assert.match(resume, /dateModified: "2026-12-01"/);
   assert.match(localizedResume, /\/zh\/resume/);
   assert.match(localizedResume, /\/en\/resume/);
   assert.match(localizedResume, /title: \{ absolute:/);

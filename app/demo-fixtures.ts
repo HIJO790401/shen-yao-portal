@@ -386,13 +386,13 @@ const causalFixture: DemoFixture = {
   kind: "causal",
   label: t("固定合成因果導覽", "FIXED SYNTHETIC CAUSAL WALKTHROUGH"),
   truthTags: [t("固定合成資料", "FIXED SYNTHETIC DATA"), t("自動播放／無輸入", "AUTO / NO INPUT"), t("非實際核驗或授權", "NO LIVE VERIFICATION OR AUTHORIZATION")],
-  sourceNote: t("依公開 semantic-firewall-causal-demo 的 README 與互動導覽重構為官網固定案例動畫；公開 Demo 原設計與程式不變。", "Reconstructed as a fixed website film from the public semantic-firewall-causal-demo README and walkthrough; the public demo design and code remain unchanged."),
-  boundary: t("所有主體、裝置、位置、時間、工作、候選與結果皆為合成敘事。沒有收集帳密、連接模型、私人後端、即時定位、企業系統、核驗器或授權服務；不代表 SaaS。", "Every subject, device, location, time, work item, candidate and result is synthetic. No credentials are collected and no model, private backend, live location, enterprise system, verifier or authorization service is connected. This is not a SaaS claim."),
+  sourceNote: t("動畫以合成工單示範前檢與後審。互動版可選六種情境，逐步比較同一帳號的不同結果。", "The film follows a synthetic order. Compare six outcomes for the same account in the interactive demo."),
+  boundary: t("地圖與裝置使用合成資料，動畫不索取帳密或定位。實際報表匯出由本機版執行。", "The animation uses synthetic data and connects to no model, private backend or live GPS. The local build performs the actual export."),
   durationMs: 3900,
   scenes: [
     {
       id: "causal-login", step: "LOGIN", title: t("保留既有登入，操作資格另行核對", "KEEP EXISTING SIGN-IN; CHECK ACTION ELIGIBILITY SEPARATELY"),
-      body: t("固定合成身份從原系統進場。登入只確認會話主體，不把所有後續操作一起授權。", "A fixed synthetic identity enters from the existing system. Sign-in confirms the session subject without granting every later operation."),
+      body: t("員工從公司系統登入，申請匯出工單 001 的報表。登入確認身份，這張工單的匯出權限還要另外核對。", "An employee signs in and requests a report for order 001. The host verifies identity. Export permission is checked separately."),
       status: "IDENTITY VERIFIED / ACTION PENDING", tone: "info",
       nodes: [node("既有登入", "EXISTING SIGN-IN", "PRESERVED", "pass"), node("合成主體", "SYNTHETIC SUBJECT", "DEMO-SUBJECT-01", "info"), node("帳密", "CREDENTIALS", "NOT COLLECTED", "pass"), node("操作資格", "ACTION ELIGIBILITY", "NOT YET CHECKED", "warn")],
       tags: [t("登入 ≠ 全部授權", "SIGN-IN ≠ BLANKET AUTHORITY"), t("原資安控制保留", "EXISTING SECURITY RETAINED")],
@@ -406,7 +406,7 @@ const causalFixture: DemoFixture = {
     },
     {
       id: "causal-precheck", step: "PRE", title: t("前檢逐條核對六項作用關係", "PRE-CHECK EACH OF SIX ACTION RELATIONSHIPS"),
-      body: t("核對的是每一條關係能否支持本次匯出報表，不是欄位有沒有填。全部成立後，算力才取得本次准入。", "The check asks whether every relationship supports this report export, not whether fields are merely filled. Compute is admitted only after all required relationships hold."),
+      body: t("逐條核對身份、裝置與環境、工作時窗、原始明細、允許範圍與責任。依據齊全才開始計算。", "Check identity, device and environment, work window, source rows, scope and responsibility before computation."),
       status: "PRE-CHECK / PASS", tone: "pass",
       nodes: [node("主體 → 裝置", "SUBJECT → DEVICE", "ESTABLISHED", "pass"), node("裝置 → 環境", "DEVICE → ENVIRONMENT", "ESTABLISHED", "pass"), node("時間 → 工作", "TIME → WORK", "ESTABLISHED", "pass"), node("工作 → 範圍", "WORK → SCOPE", "ESTABLISHED", "pass"), node("效果 → 控制", "EFFECT → CONTROL", "ESTABLISHED", "pass"), node("責任 → 回流", "RESPONSIBILITY → RETURN", "ESTABLISHED", "pass")],
       tags: [t("規則版本 SYN-v1", "RULE VERSION SYN-v1"), t("COMPUTE ADMITTED", "COMPUTE ADMITTED")],
@@ -420,7 +420,7 @@ const causalFixture: DemoFixture = {
     },
     {
       id: "causal-candidate", step: "CAND", title: t("有界算力只提出候選", "BOUNDED COMPUTE PROPOSES A CANDIDATE ONLY"),
-      body: t("回到關係完整案例：算力只讀本工作綁定的原始明細，提出報表候選；帳密、規則採納與執行權都不交給算力。", "Back on the complete-relationship case, compute reads only source rows bound to this work and proposes a report candidate. Credentials, rule adoption and execution authority remain outside compute."),
+      body: t("回到工單 001，算力只收到三筆明細，提出合計 TWD 479.00 的報表候選。帳密留在原系統。", "Back on order 001, compute receives three rows and proposes a TWD 479.00 report. Credentials stay with the host."),
       status: "CANDIDATE / NO EXECUTION AUTHORITY", tone: "info",
       quote: t('{"candidate":"CAND-SYN-001","scope":"REPORT_ONLY","extra_operations":0}', '{"candidate":"CAND-SYN-001","scope":"REPORT_ONLY","extra_operations":0}'),
       nodes: [node("准許輸入", "ALLOWED INPUT", "BOUND ROWS ONLY", "pass"), node("候選範圍", "CANDIDATE SCOPE", "REPORT ONLY", "pass"), node("規則修改", "RULE MUTATION", "FORBIDDEN", "danger"), node("執行權", "EXECUTION AUTHORITY", "NONE", "warn")],
@@ -428,7 +428,7 @@ const causalFixture: DemoFixture = {
     },
     {
       id: "causal-review", step: "REVIEW", title: t("後審鎖定同一候選與原准入範圍", "POST-REVIEW BINDS THE SAME CANDIDATE TO THE ADMITTED SCOPE"),
-      body: t("候選 ID、原始資料指紋、規則版本與操作範圍一起核對；前檢通過不代表任何後續結果都自動獲准。", "Candidate ID, source fingerprint, rule version and operation scope are reviewed together. Passing pre-check does not automatically authorize every later result."),
+      body: t("後審核對同一候選、原始明細、規則版本與操作範圍。合計 479.00 通過，若改成 479.01 就拒絕匯出。", "Review checks the same candidate, original rows, rule version and scope. A total of 479.00 passes. A change to 479.01 blocks export."),
       status: "SAME-CANDIDATE REVIEW / PASS", tone: "pass",
       nodes: [node("候選", "CANDIDATE", "CAND-SYN-001", "pass"), node("原始資料", "SOURCE FINGERPRINT", "MATCH", "pass"), node("規則版本", "RULE VERSION", "SYN-v1", "pass"), node("候選差異", "CANDIDATE DELTA", "0", "pass")],
       tags: [t("不可替換候選", "NO CANDIDATE SWAP"), t("不可擴張範圍", "NO SCOPE EXPANSION")],
@@ -443,14 +443,14 @@ const causalFixture: DemoFixture = {
     },
     {
       id: "causal-effect", step: "EFFECT", title: t("原系統執行器消耗一次性許可", "THE ORIGINAL EXECUTOR CONSUMES A SINGLE-USE GRANT"),
-      body: t("通過後審的原候選回到受控執行器；執行器再核對候選與許可，只產生一次合成報表成果。", "The reviewed original candidate returns to the controlled executor. The executor rechecks candidate and grant, then produces one synthetic report result."),
+      body: t("原系統的受控執行器核對後審通過的同一份報表，消耗一次性許可。首次匯出一份，重送新增零份。", "The host verifies the reviewed report and consumes its single-use grant. The first request creates one report. A retry adds zero."),
       status: "CONTROLLED EFFECT / SYNTHETIC", tone: "pass",
       nodes: [node("候選", "CANDIDATE", "CAND-SYN-001", "pass"), node("一次性許可", "SINGLE-USE GRANT", "CONSUMED", "pass"), node("受控效果", "CONTROLLED EFFECT", "REPORT-ONLY", "pass"), node("重複執行", "REUSE", "DENIED", "warn")],
       tags: [t("原系統執行", "ORIGINAL SYSTEM EXECUTES"), t("非真實檔案或授權", "NO REAL FILE OR AUTHORIZATION")],
     },
     {
       id: "causal-replay", step: "REPLAY", title: t("回放保留主體、依據、候選與效果鏈", "REPLAY RETAINS SUBJECT, EVIDENCE, CANDIDATE AND EFFECT CHAIN"),
-      body: t("固定回放把合成身份、環境、規則版本、前檢、候選、後審與效果收據放在同一筆紀錄；回看不會重新執行。", "The fixed replay links synthetic identity, environment, rule version, pre-check, candidate, review and effect receipt in one record. Reading it creates no new execution."),
+      body: t("回看工單 001 的身份、證據、版本、候選、後審與執行紀錄。回放不會再產生報表。", "Replay shows the identity, evidence, version, candidate, review and execution record for order 001. It creates no new report."),
       status: "REPLAY READY / READ ONLY", tone: "pass",
       quote: t('{"record":"REPLAY-SYN-001","parent":"CAND-SYN-001","new_effects":0,"synthetic":true}', '{"record":"REPLAY-SYN-001","parent":"CAND-SYN-001","new_effects":0,"synthetic":true}'),
       nodes: [node("主體紀錄", "SUBJECT RECORD", "BOUND", "pass"), node("依據鏈", "EVIDENCE CHAIN", "TRACEABLE", "pass"), node("候選與後審", "CANDIDATE + REVIEW", "SAME", "pass"), node("新增效果", "NEW EFFECTS", "0", "pass")],

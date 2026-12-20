@@ -1,6 +1,7 @@
 /** Cloudflare Worker entry point for the vinext-starter template. */
 import { handleImageOptimization, DEFAULT_DEVICE_SIZES, DEFAULT_IMAGE_SIZES } from "vinext/server/image-optimization";
 import handler from "vinext/server/app-router-entry";
+import { publicRedirectTarget } from "./public-redirects";
 
 interface Env {
   ASSETS: Fetcher;
@@ -53,6 +54,11 @@ function withSecurityHeaders(response: Response, url: URL) {
 const worker = {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    const redirectTarget = publicRedirectTarget(url);
+    if (redirectTarget) {
+      return withSecurityHeaders(Response.redirect(redirectTarget, 308), url);
+    }
 
     if (url.pathname === "/_vinext/image") {
       const allowedWidths = [...DEFAULT_DEVICE_SIZES, ...DEFAULT_IMAGE_SIZES];

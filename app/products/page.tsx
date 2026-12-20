@@ -1,8 +1,11 @@
+import { AuthorizationReplayEntry } from "@/app/components/AuthorizationReplayLink";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Lang, LocalizedLink } from "../components/LanguageControl";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { FunctionContractPlatforms } from "../components/FunctionContractEvidence";
+import { functionContract as fc } from "../function-contract-data";
 import { productFamilies } from "../product-audit-data";
 import { demoRouteByProductCode } from "../showcase-data";
 import { localizedAlternates } from "../site-config";
@@ -53,6 +56,8 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      <AuthorizationReplayEntry />
+
       <nav className="product-family-nav-v3" aria-label="作品分類">
         {productFamilies.map((family) => <a key={family.id} href={`#${family.id}`}><span>{family.index}</span><Lang zh={family.titleZh} en={family.titleEn} /></a>)}
       </nav>
@@ -90,18 +95,22 @@ export default function ProductsPage() {
             return <article className={`audited-product-card-v3 status-${product.status}`} key={product.code}>
               <div className="audited-product-top-v3"><span>{product.code}</span><b><i /> <Lang zh={product.statusZh} en={product.statusEn} /></b></div>
               <h3><Lang zh={product.titleZh} en={product.titleEn} /></h3>
+              {product.code === "SF-08" && <p><Lang zh={`產品 ${fc.version} · 標準 ${fc.standard}`} en={`PRODUCT ${fc.version} · STANDARD ${fc.standard}`} /></p>}
               <dl>
                 <div><dt><Lang zh="核實可說" en="VERIFIED" /></dt><dd><Lang zh={product.actualZh} en={product.actualEn} /></dd></div>
                 <div><dt><Lang zh="不能宣稱" en="BOUNDARY" /></dt><dd><Lang zh={product.boundaryZh} en={product.boundaryEn} /></dd></div>
                 <div><dt><Lang zh="展示施工" en="MOTION ROUTE" /></dt><dd><Lang zh={product.motionZh} en={product.motionEn} /></dd></div>
               </dl>
               <div className={demoStyles.productActions}>
+                {product.replayUrl && <a href={product.replayUrl} target="_blank" rel="noreferrer"><Lang zh={product.code === "SF-08" ? `觀看 ${fc.version} Case13 真模型摘要` : "觀看真實測試回放"} en={product.code === "SF-08" ? `WATCH ${fc.version} CASE13 MODEL SUMMARY` : "WATCH RECORDED TEST REPLAY"} /> ↗</a>}
+                {product.releaseUrl && <a href={product.releaseUrl} target="_blank" rel="noreferrer"><Lang zh={product.code === "SF-08" ? `核對 ${fc.version} 固定原始碼` : "核對固定版本"} en={product.code === "SF-08" ? `VERIFY ${fc.version} PINNED SOURCE` : "VERIFY RELEASE"} /> ↗</a>}
                 {product.detailHref && <LocalizedLink href={product.detailHref}><Lang zh="產品完整說明" en="FULL PRODUCT PAGE" /> <span>→</span></LocalizedLink>}
                 {product.storeUrl && <a href={product.storeUrl} target="_blank" rel="noreferrer"><Lang zh="Microsoft Store 免費取得" en="GET FREE ON MICROSOFT STORE" /> <span>↗</span></a>}
                 {film?.status === "ready" ? <LocalizedLink href={`/demo/${film.slug}`}><Lang zh="觀看固定案例" en="WATCH FIXED CASE" /> <span>▶</span></LocalizedLink> :
                   film ? <LocalizedLink href={`/demo/${film.slug}`}><Lang zh={film.status === "repair" ? "查看修復狀態" : "查看暫緩原因"} en={film.status === "repair" ? "VIEW REPAIR STATE" : "VIEW DEFERRED STATE"} /> <span>→</span></LocalizedLink> : null}
                 <a href={product.repo} target="_blank" rel="noreferrer"><Lang zh="原始碼證據" en="SOURCE EVIDENCE" /> <span>↗</span></a>
               </div>
+              {product.code === "SF-08" && <FunctionContractPlatforms />}
             </article>;
           })}
         </div>

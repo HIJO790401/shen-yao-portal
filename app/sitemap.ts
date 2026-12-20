@@ -4,18 +4,23 @@ import { listPublishedPosts } from "@/db/news";
 import { archiveMuseumItems, archiveReports } from "./newsroom-data";
 import { productFilms } from "./showcase-data";
 import { siteOrigin } from "./site-config";
+import { functionContract } from "./function-contract-data";
 
 const updated = new Date("2026-09-28T00:00:00+08:00");
 const bilingualSearchCopyUpdated = new Date("2026-10-03T00:00:00+08:00");
+// Evidence pages share the content's explicit revision date. Never use build,
+// deployment or request time as lastmod. About's separate statement is unchanged.
+const functionContractUpdated = functionContract.lastModified;
+const aboutStatementUpdated = new Date("2026-10-28T17:13:16Z");
 const booksUpdated = new Date("2026-10-14T00:00:00+08:00");
-const causalSecurityUpdated = new Date("2026-10-14T04:00:00+08:00");
-const researchUpdated = new Date("2026-10-19T00:00:00+08:00");
+const causalSecurityUpdated = new Date("2026-12-15T16:35:00+08:00");
+const gp3027RecordUpdated = "2026-12-01";
 
 type SitemapEntry = MetadataRoute.Sitemap[number];
 type ChangeFrequency = NonNullable<SitemapEntry["changeFrequency"]>;
 type RouteSpec = {
   path: string;
-  lastModified: Date;
+  lastModified: Date | string;
   changeFrequency: ChangeFrequency;
   priority: number;
 };
@@ -34,7 +39,7 @@ function isPublicSlug(value: string) {
 
 function routeSpec(
   path: string,
-  lastModified = updated,
+  lastModified: Date | string = updated,
   changeFrequency: ChangeFrequency = "monthly",
   priority = 0.82,
 ): RouteSpec {
@@ -45,18 +50,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const routes = new Map<string, RouteSpec>();
   const add = (entry: RouteSpec) => routes.set(entry.path, entry);
 
-  add(routeSpec("", bilingualSearchCopyUpdated, "monthly", 1));
+  add(routeSpec("", gp3027RecordUpdated, "monthly", 1));
   for (const path of ["/products", "/works", "/news", "/about", "/resume"]) {
-    add(routeSpec(path, path === "/resume" ? updated : bilingualSearchCopyUpdated));
+    add(routeSpec(path, path === "/resume" ? gp3027RecordUpdated : path === "/products" ? functionContractUpdated : path === "/about" ? aboutStatementUpdated : bilingualSearchCopyUpdated));
   }
+  add(routeSpec("/products/deterministic-function-contract", functionContractUpdated, "monthly", 0.92));
   add(routeSpec("/products/semantic-firewall-causal-system", causalSecurityUpdated, "weekly", 0.92));
   add(routeSpec("/books", booksUpdated, "weekly", 0.9));
   add(routeSpec("/books/stillness-is-a-language", booksUpdated, "monthly", 0.88));
   add(routeSpec("/books/stillness-is-a-language/preview", booksUpdated, "monthly", 0.78));
   add(routeSpec("/books/judgment-of-civilization", booksUpdated, "weekly", 0.84));
   add(routeSpec("/books/judgment-of-civilization/cases", booksUpdated, "weekly", 0.8));
-  add(routeSpec("/research", researchUpdated, "weekly", 0.92));
-  add(routeSpec("/research/hf2007-t0-path-legitimacy", researchUpdated, "weekly", 0.94));
+  add(routeSpec("/research", gp3027RecordUpdated, "weekly", 0.92));
+  add(routeSpec("/research/hf2007-t0-path-legitimacy", gp3027RecordUpdated, "weekly", 0.94));
   add(routeSpec("/novel/interrogation-room", new Date("2026-10-05T00:00:00+08:00"), "monthly", 0.76));
   for (const { slug } of productFilms) {
     if (isPublicSlug(slug)) add(routeSpec(`/demo/${slug}`, slug === "semantic-firewall-causal-system" ? causalSecurityUpdated : slug === "scbkr" ? bilingualSearchCopyUpdated : updated, "monthly", slug === "semantic-firewall-causal-system" ? 0.84 : 0.72));

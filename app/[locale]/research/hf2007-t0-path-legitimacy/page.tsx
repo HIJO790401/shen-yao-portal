@@ -96,19 +96,20 @@ export default async function HF2007ResearchPage({ params }: PageProps) {
           ["What this release establishes", "An executable T0 pre-reasoning admission mechanism and exact reproducibility on the fixed 51-transition public baseline."],
           ["What remains private", "The internal rule core, complete Runtime, private ledgers, system integrations and later engineering versions."],
           ["What continues", "The system continues through implementation, integration, testing and future versioned releases beyond this paper."],
-          ["Publication status", "Formally accepted and independently released by the author. No claim of conference publication, DOI or external indexing is made."],
+          ["Publication status", "I published the accepted manuscript and experiment independently on GitHub. On 19 October, ICAISG acknowledged my decision to withdraw from registration and proceedings publication."],
         ],
         record: "RECORD STATUS",
         recordRows: [
           ["Paper ID", "HF2007"],
           ["Formal acceptance", "9 September 2026"],
           ["Camera-ready received", "28 September 2026"],
+          ["Registration and proceedings", "I declined both on 19 October 2026. The organizers confirmed they would process the withdrawal."],
           ["Public role", "Minimum verifiable public checkpoint"],
           ["Engineering state", "Continues beyond this paper"],
-          ["External indexing", "No indexing claim"],
+          ["External indexing", "No claim of conference publication or external indexing."],
         ],
         citation: "CITATION / STATUS-AWARE RECORD",
-        citationText: "Hsu, Wen-Yao. “From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems.” HF2007 public verification checkpoint, formally accepted by ICAISG 2026 on 9 September 2026; independently released by the author; conference publication and indexing are not claimed.",
+        citationText: "Hsu, Wen-Yao. “From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems.” HF2007. Accepted by ICAISG 2026 on 9 September 2026. Author’s independent GitHub release.",
       }
     : {
         eyebrow: "HF2007／公開驗證節點／T0",
@@ -160,19 +161,20 @@ export default async function HF2007ResearchPage({ params }: PageProps) {
           ["本次公開已建立", "可執行的 T0 推理前准入機制，以及固定 51-transition 公開基線上的精確重現證據。"],
           ["保留於內部", "內部規則核心、完整 Runtime、私人帳本、系統整合與後續工程版本。"],
           ["後續持續進行", "系統繼續進入實作、整合、測試與後續版本公開，不受本篇論文篇幅反向限制。"],
-          ["出版狀態", "正式錄取並由作者自主公開；本頁不宣稱已完成會議出版、取得 DOI 或進入外部索引。"],
+          ["出版狀態", "我在 GitHub 自主公開已錄取的論文及實驗。10 月 19 日，ICAISG 確認收到我不辦理註冊及論文集出版的決定。"],
         ],
         record: "紀錄狀態",
         recordRows: [
           ["論文編號", "HF2007"],
           ["正式錄取", "2026 年 9 月 9 日"],
           ["Camera-ready 收件", "2026 年 9 月 28 日"],
+          ["註冊與論文集出版", "2026 年 10 月 19 日，我通知主辦方退出這兩項流程，主辦方回覆會按撤回辦理。"],
           ["公開角色", "最小可驗證公開節點"],
           ["工程狀態", "持續超越本篇論文向後落地"],
-          ["外部索引", "不宣稱已收錄"],
+          ["外部索引", "不宣稱已完成會議出版或外部索引收錄。"],
         ],
         citation: "引用／狀態完整紀錄",
-        citationText: "Hsu, Wen-Yao. “From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems.” HF2007 公開驗證節點；2026 年 9 月 9 日獲 ICAISG 2026 正式錄取，由作者自主公開；不宣稱已完成會議出版或索引。",
+        citationText: "Hsu, Wen-Yao. “From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems.” HF2007。2026 年 9 月 9 日獲 ICAISG 2026 正式錄取。引用版本為作者在 GitHub 自主公開的版本。",
       };
 
   const scholarlyArticle = {

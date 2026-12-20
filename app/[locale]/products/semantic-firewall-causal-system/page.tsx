@@ -6,10 +6,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const locale = (await params).locale === "en" ? "en" : "zh";
   const isEnglish = locale === "en";
   const title = isEnglish
-    ? "Semantic Firewall Causal Security System | SERENE SCHOOL STUDIO"
-    : "語意防火牆資安因果系統｜沉靜流派工作室";
+    ? "Shen Yao Causal Firewall System | SERENE SCHOOL STUDIO"
+    : "沈耀因果防火牆系統｜沉靜流派工作室";
   const description = isEnglish
-    ? "Defined by Wen-Yao Hsu / Shen-Yao 888π: keep existing sign-in, establish operation-specific relationships, bound compute to candidate generation, review the exact candidate, then return approved effects for controlled execution and replay."
+    ? "Semantic Firewall checks each export after sign-in, blocks incorrect totals and extra actions, and prevents duplicate reports. Contact Wen-Yao Hsu for Python or HTTP integration and licensing."
     : baseMetadata.description;
   return {
     ...baseMetadata,

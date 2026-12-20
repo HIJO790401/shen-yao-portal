@@ -660,3 +660,17 @@
   .workCard,
   .progressTrack i { transition: none; }
 }
+
+
+.sandboxSeries { margin-block: 30px; scroll-margin-top: 92px; }
+.sandboxSeries h3 { color: #103e6b; font-size: clamp(24px, 3vw, 34px); margin: 8px 0; }
+.sandboxSeries h4 { color: #103e6b; font-size: 20px; margin: 12px 0 8px; }
+.sandboxSeries p { font-size: 1rem; line-height: 1.65; }
+.sandboxSeries article { min-width: 0; padding: 18px; }
+.sandboxSeries article a { justify-self: start; color: #1765b7; text-decoration: underline; margin-top: 16px; }
+.sandboxSeries article :global(.video-embed) { margin: 0 0 12px; width: 100%; }
+
+.stage[data-kind="causal"] .sceneHeader > div:first-child small {display:none}
+.stage[data-kind="causal"] .sceneHeader > div:first-child > span {width:4rem;font-size:.875rem}
+.stage[data-kind="causal"] .sceneHeader h2 {font-size:clamp(1.125rem,2vw,1.55rem);line-height:1.24}
+.stage[data-kind="causal"] .sceneHeader p {font-size:.9375rem}

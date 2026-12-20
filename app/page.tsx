@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FunctionContractEvidence } from "./components/FunctionContractEvidence";
 import {
   Boxes,
   Fingerprint,
@@ -18,7 +19,8 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { ContactComposer } from "./components/ContactComposer";
 import { products } from "./site-data";
-import { studioManifesto } from "./manifesto-data";
+import { gp3027Research, hf2007Research } from "./research-data";
+import { homeManifesto } from "./home-manifesto-data";
 import { introVideoSource, scbkrMicrosoftStore } from "./site-config";
 import styles from "./serene-home.module.css";
 
@@ -58,6 +60,21 @@ const featuredWorks = [
   },
 ];
 
+const acceptanceDocuments = [
+  {
+    href: gp3027Research.acceptanceUrl,
+    image: gp3027Research.acceptanceImage,
+    zh: "MLPR 2026 · GP3027 完整錄取通知",
+    en: "MLPR 2026 · GP3027 full acceptance letter",
+  },
+  {
+    href: "/research/hf2007-t0-path-legitimacy",
+    image: hf2007Research.acceptanceImage,
+    zh: "ICAISG 2026 · HF2007 錄取函",
+    en: "ICAISG 2026 · HF2007 acceptance letter",
+  },
+];
+
 type PublicRecord = {
   label: string;
   zh: string;
@@ -65,30 +82,14 @@ type PublicRecord = {
   href: string;
   textZh?: string;
   textEn?: string;
-  image?: string;
-  featured?: boolean;
-  internal?: boolean;
 };
 
 const publicRecords: PublicRecord[] = [
-  {
-    label: "HF2007 · PUBLIC VERIFICATION CHECKPOINT · FORMALLY ACCEPTED",
-    zh: "T0 路徑合法性公開驗證紀錄",
-    en: "T0 PATH LEGITIMACY PUBLIC VERIFICATION RECORD",
-    textZh:
-      "系統不是從論文開始；HF2007 是我從既有系統開發節點抽出的最小可驗證公開證據。T0 准入閘門與固定 51-transition 實驗已完成外部審查、重現核對與正式錄取。",
-    textEn:
-      "The system did not begin with the paper. HF2007 is the minimum verifiable public evidence extracted from an existing development checkpoint. The T0 gate and fixed 51-transition experiment completed external review, reproducibility checks and formal acceptance.",
-    href: "/research/hf2007-t0-path-legitimacy",
-    image: "/media/icaisg/HF2007-ICAISG-2026-Acceptance-Notification-page-1.png",
-    featured: true,
-    internal: true,
-  },
   { label: "MICROSOFT STORE · OFFICIAL DISTRIBUTION · 2026.08.25", zh: "SCBKR Windows 應用免費取得", en: "GET THE SCBKR WINDOWS APPLICATION FREE", href: scbkrMicrosoftStore.url },
   { label: "GITHUB", zh: "官方工程作品總入口", en: "Official Engineering Archive", href: "https://github.com/HIJO790401" },
   { label: "VOCUS", zh: "沈耀公開文章與研究", en: "Public Writing and Research", href: "https://vocus.cc/salon/hijo19900401/room/hijo1990" },
   { label: "NVIDIA COMMUNITY", zh: "SCBKR 技術文章", en: "SCBKR Technical Post", href: "https://forums.developer.nvidia.com/t/scbkr-a-local-responsibility-chain-workbench-for-llms-with-human-confirmed-generation-storage-replay-and-retrieval-gates/373910" },
-  { label: "AI-ARTS", zh: "動畫、音樂與跨域創作", en: "Animation, Music and Cross-disciplinary Work", href: "https://ai-arts.org/author/shen-yao/" },
+  { label: "AI-ARTS", zh: "動畫、音樂與跨域創作", en: "Animation, Music and Cross-disciplinary Work", href: "https://ai-arts.org/artists/shen-yao-888" },
   {
     label: "SECURITYBRIEF ASIA · THIRD-PARTY PRESS · 2025.11.18",
     zh: "語意防火牆獲第三方科技媒體報導",
@@ -96,6 +97,14 @@ const publicRecords: PublicRecord[] = [
     textZh: "報導聚焦語意治理、AI 推論成本與對話安全；文中效能數據為歸因主張，不是媒體獨立驗證。",
     textEn: "Coverage focuses on semantic governance, AI inference cost and conversational safety. Performance figures remain attributed claims, not independent findings.",
     href: "https://securitybrief.asia/story/semantic-firewall-promises-ai-cost-savings-safer-chat-models",
+  },
+  {
+    label: "TAIWAN AI VIDEO CREATOR DIRECTORY · NO.024 · 2026.12.09",
+    zh: "台灣 AI 影視創作者圖鑑收錄",
+    en: "Listed in the Taiwan AI Video Creator Directory",
+    textZh: "第三方圖鑑收錄許文耀／沈耀888π及三支敘事 MV：《承擔青春》、《鏡頭還沒關》與《黑山布衣謠》。",
+    textEn: "The independent directory lists Wen-Yao Hsu / Shen Yao 888π and three narrative music videos: Carrying Youth, The Camera Is Still Rolling, and The Ballad of Heishan.",
+    href: "https://hallucination28.com/creator/hsu-wen-yao/",
   },
 ];
 
@@ -122,12 +131,13 @@ export default function Home() {
             <span><Lang zh="許文耀／沈耀888π・創辦人" en="WEN-YAO HSU / SHEN-YAO 888π · FOUNDER" /></span>
           </div>
           <div className={styles.manifestoPreviewBody}>
-            <h2 id="manifesto-preview-title"><Lang zh={studioManifesto.zh.lead} en={studioManifesto.en.lead} /></h2>
-            <p><Lang zh={studioManifesto.zh.reason} en={studioManifesto.en.reason} /></p>
-            <p><Lang zh={studioManifesto.zh.method} en={studioManifesto.en.method} /></p>
+            <h2 id="manifesto-preview-title"><Lang {...homeManifesto.lead} /></h2>
+            {homeManifesto.paragraphs.map((paragraph, index) => <p key={index}><Lang {...paragraph} /></p>)}
             <LocalizedLink href="/about#manifesto"><Lang zh="閱讀完整宣言" en="READ THE FULL MANIFESTO" /> <span aria-hidden="true">↗</span></LocalizedLink>
           </div>
         </section>
+
+        <FunctionContractEvidence />
 
         <section className={styles.overview} id="about">
           <div className={styles.aboutPanel} data-serene-reveal="rise">
@@ -244,35 +254,34 @@ export default function Home() {
             <h2><Lang zh="我把作品、工程與公開證據收回同一條可查、可讀、可回放的路徑。" en="I BRING MY WORK, ENGINEERING AND PUBLIC EVIDENCE INTO ONE SEARCHABLE, READABLE, REPLAYABLE PATH." /></h2>
           </div>
           <div className={styles.recordGrid}>
-            {publicRecords.map((record) => {
-              const content = <>
+            <article className={styles.recordFeatured}>
+              <span>MLPR 2026 · ICAISG 2026</span>
+              <h3><LocalizedLink href="/research#acceptances">
+                <Lang zh="我的兩篇論文錄取紀錄" en="My two conference paper acceptances" />
+              </LocalizedLink></h3>
+              <p><Lang
+                zh="11 月 20 日，MLPR 錄取了我的 GP3027，探討為何僅靠另一個模型監督，仍無法確立誰應對結果負責。9 月 9 日，ICAISG 錄取了我的 HF2007。我在這篇論文用 51 筆固定案例檢驗 T0 閘門能否在推理前辨別哪些轉移獲得授權。"
+                en="On 20 November, MLPR accepted my paper GP3027 on why oversight by another model alone cannot establish who is accountable for an outcome. On 9 September, ICAISG accepted my paper HF2007. In that study I used 51 fixed cases to test whether the T0 gate could distinguish authorized from unauthorized transitions before reasoning."
+              /></p>
+              <div className={styles.acceptanceDocuments}>
+                {acceptanceDocuments.map((document) => (
+                  <LocalizedLink className={styles.recordDocumentLink} key={document.href} href={document.href}>
+                    <figure className={styles.recordDocumentPreview}>
+                      <Image src={document.image} alt="" fill unoptimized sizes="(max-width: 760px) 86vw, 28vw" />
+                    </figure>
+                    <Lang zh={document.zh} en={document.en} />
+                  </LocalizedLink>
+                ))}
+              </div>
+            </article>
+            {publicRecords.map((record) => (
+              <a href={record.href} key={record.href} target="_blank" rel="noreferrer">
                 <span>{record.label}</span>
                 <h3><Lang zh={record.zh} en={record.en} /></h3>
                 {record.textZh && <p><Lang zh={record.textZh} en={record.textEn ?? ""} /></p>}
-                {record.image && (
-                  <figure className={styles.recordDocumentPreview}>
-                    <Image
-                      src={record.image}
-                      alt="ICAISG 2026 HF2007 official acceptance notification"
-                      fill
-                      unoptimized
-                      sizes="(max-width: 760px) 86vw, 31vw"
-                    />
-                  </figure>
-                )}
                 <b aria-hidden="true">↗</b>
-              </>;
-
-              return record.internal ? (
-                <LocalizedLink className={record.featured ? styles.recordFeatured : undefined} href={record.href} key={record.href}>
-                  {content}
-                </LocalizedLink>
-              ) : (
-                <a className={record.featured ? styles.recordFeatured : undefined} href={record.href} key={record.href} target="_blank" rel="noreferrer">
-                  {content}
-                </a>
-              );
-            })}
+              </a>
+            ))}
           </div>
         </section>
 

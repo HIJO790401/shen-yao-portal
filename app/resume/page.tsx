@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Lang, LocalizedLink } from "../components/LanguageControl";
+import { gp3027Research } from "../research-data";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { localizedAlternates, scbkrMicrosoftStore, siteUrl } from "../site-config";
@@ -10,7 +11,7 @@ import styles from "./resume.module.css";
 export const metadata: Metadata = {
   title: "公開履歷｜許文耀／沈耀888π",
   description:
-    "許文耀／沈耀888π的中英雙語公開履歷：ICAISG 2026 HF2007 正式錄取、沉靜流派工作室、語意防火牆、SCBKR、AICC OS 候選架構、公開工程、文章、動畫與音樂。",
+    "許文耀／沈耀888π的中英雙語公開履歷，收錄 MLPR 2026 全文錄取（GP3027）、ICAISG 2026 論文錄取（HF2007）、沉靜流派工作室、語意防火牆、SCBKR、AICC OS 候選架構、公開工程、文章、動畫與音樂。",
   keywords: [
     "許文耀履歷",
     "沈耀888π",
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
     "SCBKR",
     "AICC OS",
     "AI Capability Compiler",
+    "MLPR 2026",
+    "GP3027",
     "ICAISG 2026",
     "HF2007",
     "T0 Admission Gating",
@@ -108,27 +111,50 @@ type PublicEvidenceRecord = {
   noteZh: string;
   noteEn: string;
   href: string;
-  image?: string;
-  detailHref?: string;
+  document?: { image: string; label: { zh: string; en: string } };
+  detail?: { href: string; zh: string; en: string };
 };
 
 const publicEvidence: PublicEvidenceRecord[] = [
+  {
+    kind: `FULL-PAPER ACCEPTANCE · ${gp3027Research.conference}`,
+    date: gp3027Research.acceptanceDate.replaceAll("-", "."),
+    titleZh: `${gp3027Research.conference} 全文錄取（${gp3027Research.paperId}）`,
+    titleEn: `${gp3027Research.conference} accepted full paper ${gp3027Research.paperId}`,
+    textZh: `11 月 20 日，MLPR 秘書處錄取我的修訂全文〈${gp3027Research.title}〉。11 月 24 日，投稿系統確認了同一筆錄取。`,
+    textEn: `On 20 November, the MLPR secretariat accepted my revised paper, “${gp3027Research.title}”. The submission system confirmed that decision on 24 November.`,
+    noteZh: "我保留全文錄取紀錄，並決定不辦理付費註冊。依錄取函，收錄於 IET Conference Proceedings 須完成註冊並於會議發表。",
+    noteEn: "I am keeping the full-paper acceptance on record and will not pursue paid registration. The acceptance letter requires registration and presentation for inclusion in IET Conference Proceedings.",
+    href: gp3027Research.acceptanceUrl,
+    document: {
+      image: gp3027Research.acceptanceImage,
+      label: { zh: "查看 MLPR 2026 的 GP3027 錄取通知（PDF）", en: "Read the MLPR 2026 acceptance notice for GP3027 (PDF)" },
+    },
+    detail: { href: gp3027Research.recordPath, zh: "查看 GP3027 錄取紀錄", en: "View the GP3027 acceptance record" },
+  },
   {
     kind: "OFFICIAL ACADEMIC ACCEPTANCE · ICAISG 2026",
     date: "2026.09.09",
     titleZh: "HF2007 國際論文正式錄取",
     titleEn: "HF2007 FORMALLY ACCEPTED BY ICAISG 2026",
     textZh:
-      "論文〈From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems〉，作者 Wen-Yao Hsu，經雙盲審查正式錄取於 2026 年 11 月 20–22 日在中國杭州舉行的第二屆人工智慧安全與治理國際會議發表，並獲會議論文集出版資格。",
+      "9 月 9 日，我的論文〈From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems〉經雙盲審查獲 ICAISG 2026 正式錄取。",
     textEn:
-      "Paper HF2007, From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems, by Wen-Yao Hsu, was formally accepted after double-blind review for presentation at the 2nd International Conference on Artificial Intelligence Security and Governance in Hangzhou, China, 20–22 November 2026, and for conference-proceedings publication.",
+      "On 9 September, ICAISG 2026 accepted my paper, “From Sample Safety to Path Legitimacy: T0 Admission Gating for Unauthorized Reasoning Transitions in LLM-Integrated Systems”, after double-blind review. The conference was scheduled for 20–22 November 2026 in Hangzhou, China.",
     noteZh:
-      "目前可證明的是正式錄取。IEEE 論文集出版，以及後續提交 IEEE Xplore、EI Compendex、Scopus，仍以完成註冊、會議發表與主辦方後續處理為前提；不宣稱已出版或已收錄。",
+      "10 月 19 日，我告知主辦方不辦理註冊及論文集出版，主辦方回覆會按撤回辦理。我在 GitHub 自主公開論文及實驗，保留 9 月的錄取紀錄。就會議論文集與外部索引而言，我不宣稱已出版或已收錄。",
     noteEn:
-      "THE VERIFIED CURRENT STATE IS FORMAL ACCEPTANCE. IEEE PROCEEDINGS PUBLICATION AND SUBSEQUENT SUBMISSION TO IEEE XPLORE, EI COMPENDEX AND SCOPUS REMAIN CONDITIONAL ON REGISTRATION, PRESENTATION AND LATER ORGANIZER PROCESSING; NO PUBLICATION OR INDEXING CLAIM IS MADE YET.",
+      "On 19 October, I declined registration and proceedings publication. The organizers confirmed they would process the withdrawal. I independently released my paper and experiment on GitHub and retain the September acceptance notice.",
     href: "/media/icaisg/HF2007-ICAISG-2026-Acceptance-Notification.pdf",
-    image: "/media/icaisg/HF2007-ICAISG-2026-Acceptance-Notification-page-1.png",
-    detailHref: "/research/hf2007-t0-path-legitimacy",
+    document: {
+      image: "/media/icaisg/HF2007-ICAISG-2026-Acceptance-Notification-page-1.png",
+      label: { zh: "查看 ICAISG 2026 的 HF2007 錄取通知（PDF）", en: "Read the ICAISG 2026 acceptance notice for HF2007 (PDF)" },
+    },
+    detail: {
+      href: "/research/hf2007-t0-path-legitimacy",
+      zh: "進入 HF2007 論文與可重現實驗紀錄",
+      en: "OPEN THE HF2007 PAPER AND REPRODUCIBLE EXPERIMENT RECORD",
+    },
   },
   {
     kind: "OFFICIAL DISTRIBUTION · MICROSOFT STORE",
@@ -260,14 +286,14 @@ function getProfileSchema(locale: "zh" | "en") {
     "@id": `${url}#profile`,
     url,
     inLanguage: language,
-    dateModified: "2026-09-26",
+    dateModified: "2026-12-01",
     mainEntity: {
       "@type": "Person",
       "@id": siteUrl("/#person"),
       name: "Wen-Yao Hsu",
       alternateName: ["許文耀", "沈耀888π", "Shen-Yao 888π"],
       jobTitle: "Founder and Independent Systems Architect",
-      email: "mailto:ken0963521@gmail.com",
+      email: "mailto:wenyao@silentschool.studio",
       homeLocation: { "@type": "Place", name: "Taichung, Taiwan" },
       knowsAbout: [
         "Semantic governance",
@@ -280,7 +306,7 @@ function getProfileSchema(locale: "zh" | "en") {
       sameAs: [
         "https://github.com/HIJO790401",
         "https://vocus.cc/salon/hijo19900401/room/hijo1990",
-        "https://ai-arts.org/author/shen-yao/",
+        "https://ai-arts.org/artists/shen-yao-888",
         "https://www.youtube.com/@JM-qy7gv",
         "https://www.tiktok.com/@shenyao888pi",
         scbkrMicrosoftStore.url,
@@ -311,7 +337,7 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>
               <span>VERIFIED PUBLIC PROFILE</span>
-              <Lang zh="可查證公開履歷・2026.09" en="SOURCE-LABELLED RESUME · 2026.09" />
+              <Lang zh="可查證公開履歷・2026.12" en="SOURCE-LABELLED RESUME · 2026.12" />
             </p>
             <h1 id="resume-title">
               <Lang zh="許文耀" en="WEN-YAO HSU" />
@@ -335,7 +361,7 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
               <span>中文 / ENGLISH</span>
             </div>
             <div className={styles.heroActions}>
-              <a href="mailto:ken0963521@gmail.com?subject=SERENE%20SCHOOL%20STUDIO%20%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88">
+              <a href="mailto:wenyao@silentschool.studio?subject=SERENE%20SCHOOL%20STUDIO%20%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88">
                 <Lang zh="合作聯絡" en="CONTACT" /><span aria-hidden="true">↗</span>
               </a>
               <PrintResumeButton className={styles.printButton} />
@@ -432,27 +458,27 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
                   <h3><Lang zh={record.titleZh} en={record.titleEn} /></h3>
                   <p><Lang zh={record.textZh} en={record.textEn} /></p>
                   <aside><Lang zh={record.noteZh} en={record.noteEn} /></aside>
-                  {record.detailHref && (
-                    <LocalizedLink href={record.detailHref}>
-                      <Lang zh="進入 HF2007 論文與可重現實驗紀錄" en="OPEN THE HF2007 PAPER AND REPRODUCIBLE EXPERIMENT RECORD" /> <span aria-hidden="true">→</span>
+                  {record.detail && (
+                    <LocalizedLink href={record.detail.href}>
+                      <Lang zh={record.detail.zh} en={record.detail.en} />
                     </LocalizedLink>
                   )}
-                  {record.image && (
+                  {record.document && (
                     <a className={styles.evidenceDocument} href={record.href} target="_blank" rel="noreferrer">
                       <span className={styles.evidenceDocumentImage}>
                         <Image
-                          src={record.image}
-                          alt="ICAISG 2026 HF2007 official acceptance notification"
+                          src={record.document.image}
+                          alt=""
                           fill
                           unoptimized
                           sizes="(max-width: 720px) 80vw, 340px"
                         />
                       </span>
-                      <b><Lang zh="查看 ICAISG 官方錄取通知" en="VIEW THE OFFICIAL ICAISG ACCEPTANCE NOTICE" /></b>
+                      <b><Lang zh={record.document.label.zh} en={record.document.label.en} /></b>
                     </a>
                   )}
                 </div>
-                <a href={record.href} target="_blank" rel="noreferrer" aria-label={`${record.kind} source`}>↗</a>
+                <a href={record.href} target="_blank" rel="noreferrer" aria-label={record.document?.label[locale] ?? `${record.kind} source`}>↗</a>
               </article>
             ))}
           </div>
@@ -508,7 +534,7 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
               zh="我不虛構公司登記、團隊規模、學位、專利、獎項、客戶、採用或合作關係。我用 GitHub Repo 證明公開工程，用第一方文章保存我的主張；第三方媒體與平台紀錄則只保留它們原本能證明的範圍。DeepSeek、OpenAI、LinkedIn、NVIDIA 等平台上的留言或社群文章，我不會把它們改寫成官方合作。"
               en="I do not invent company registration, team size, degrees, patents, awards, clients, adoption or partnerships. I use GitHub repositories to evidence public engineering and first-party writing to preserve my own positions; media and platform records retain only what their sources can support. I do not recast comments or community posts on platforms such as DeepSeek, OpenAI, LinkedIn or NVIDIA as official collaboration."
             /></p>
-            <p className={styles.updated}><Lang zh="公開資料校準日期：2026 年 10 月 14 日" en="PUBLIC-SOURCE REVIEWED: 14 OCTOBER 2026" /></p>
+            <p className={styles.updated}><Lang zh="最近更新：2026 年 12 月 1 日，新增 MLPR 2026 全文錄取紀錄。" en="Updated 1 December 2026 with the MLPR 2026 full-paper acceptance." /></p>
           </div>
         </section>
 
@@ -518,7 +544,7 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
             <h2><Lang zh="從可查證的工作開始合作。" en="START A COLLABORATION FROM WORK THAT CAN BE VERIFIED." /></h2>
           </div>
           <div>
-            <a href="mailto:ken0963521@gmail.com?subject=SERENE%20SCHOOL%20STUDIO%20%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88">
+            <a href="mailto:wenyao@silentschool.studio?subject=SERENE%20SCHOOL%20STUDIO%20%E5%90%88%E4%BD%9C%E6%8F%90%E6%A1%88">
               <Lang zh="寄送合作郵件" en="SEND AN EMAIL" /><span aria-hidden="true">→</span>
             </a>
             <LocalizedLink href="/products"><Lang zh="查看系統作品" en="EXPLORE SYSTEMS" /><span aria-hidden="true">↗</span></LocalizedLink>

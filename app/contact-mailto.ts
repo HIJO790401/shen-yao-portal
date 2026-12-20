@@ -1,4 +1,4 @@
-export const CONTACT_EMAIL = "ken0963521@gmail.com";
+export const CONTACT_EMAIL = "wenyao@silentschool.studio";
 
 type ContactMailtoInput = {
   locale: "zh" | "en";

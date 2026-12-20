@@ -203,6 +203,37 @@
 .gateNode:nth-of-type(3) { bottom: 12%; left: 2%; }
 .gateNode:nth-of-type(4) { right: 4%; bottom: 9%; }
 
+.acceptanceCollection { scroll-margin-top: 6rem; background: #f7fcff; }
+.acceptanceHeading { max-width: 70rem; padding: clamp(3rem, 6vw, 5rem) max(5vw, 28px) 2rem; }
+.acceptanceHeading h2 { margin: 0; font: 600 clamp(2rem, 4vw, 3.5rem)/1.22 var(--font-serif), Georgia, serif; }
+.acceptanceHeading p { max-width: 47rem; margin: 1rem 0 0; font-size: 1.12rem; line-height: 1.8; }
+.acceptanceLetter { display: grid; justify-items: start; gap: .55rem; margin-top: .8rem; color: #0b588e; font-weight: 650; text-underline-offset: .2em; }
+.acceptanceLetter img { display: block; width: min(100%, 13rem); height: auto; border: 1px solid var(--research-line); }
+.evidenceLinks { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+
+.acceptedPaper {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.42fr) minmax(0, 1.58fr);
+  gap: clamp(2rem, 6vw, 7rem);
+  padding: clamp(2rem, 5vw, 4rem) max(5vw, 28px);
+  border-top: 1px solid var(--research-line);
+  background: #f7fcff;
+  scroll-margin-top: 7rem;
+}
+
+.acceptedPaperMeta { display: grid; align-content: start; gap: .45rem; }
+.acceptedPaperMeta p { margin: 0; font-size: .9rem; font-weight: 700; color: var(--research-blue); }
+.acceptedPaperMeta strong { font: 600 1.5rem/1.35 var(--font-serif), Georgia, serif; }
+.acceptedPaperBody { max-width: 55rem; }
+.acceptedPaperBody h3 { margin: 0; font: 600 clamp(1.8rem, 3.6vw, 3.5rem)/1.15 var(--font-serif), Georgia, serif; }
+.acceptedPaperBody p { margin: 1rem 0 0; font-size: 1.0625rem; line-height: 1.7; }
+.acceptedPaperBody .originalTitle { color: var(--research-muted); font-style: italic; }
+.acceptedPaperBody a { display: inline-block; margin-top: 1.3rem; color: var(--research-blue); font-weight: 650; text-underline-offset: .2em; }
+
+@media (max-width: 760px) {
+  .acceptedPaper { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
 .statusBar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

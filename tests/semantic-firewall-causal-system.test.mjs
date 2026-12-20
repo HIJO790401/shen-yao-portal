@@ -11,8 +11,8 @@ const slug = "semantic-firewall-causal-system";
 test("semantic firewall causal product is a bilingual audited product with a direct official-site route", async () => {
   const products = await source("app/product-audit-data.ts");
   assert.match(products, /code: "SF-07"/);
-  assert.match(products, /titleZh: "語意防火牆資安因果系統"/);
-  assert.match(products, /titleEn: "Semantic Firewall Causal Security System"/);
+  assert.match(products, /titleZh: "沈耀因果防火牆系統"/);
+  assert.match(products, /titleEn: "Shen Yao Causal Firewall System"/);
   assert.match(products, /detailHref: "\/products\/semantic-firewall-causal-system"/);
   assert.match(products, /repo: "https:\/\/github\.com\/HIJO790401\/semantic-firewall-causal-demo"/);
   assert.match(products, /既有登入/);
@@ -74,9 +74,16 @@ test("dedicated product pages expose bilingual metadata, exact boundaries and ex
   assert.match(page, /Successful sign-in verifies who you are/);
   assert.match(page, /固定合成/);
   assert.match(page, /FIXED SYNTHETIC/);
-  assert.match(page, /官網公開展示不連接真實登入、GPS、裝置核驗、模型、企業系統、授權服務、資料庫或稽核證據/);
-  assert.match(page, /private backend, rule core, full formulas/i);
-  assert.match(page, /mailto:ken0963521@gmail\.com/);
+  assert.match(page, /公開示範使用合成資料與示意地圖，不收集帳密或定位/);
+  assert.match(page, /collects no credentials or location/i);
+  const demo = await source("app/demo/[slug]/page.tsx");
+  for (const screen of [page, demo]) {
+    for (const text of ["0.5.0", "TWD 479.00", "HTTP API", "Python", "試用六種匯出情境", "Try six export scenarios", "mailto:wenyao@silentschool.studio", "Contact Wen-Yao Hsu"]) {
+      assert.ok(screen.includes(text), text);
+    }
+    assert.doesNotMatch(screen, /localhost|127\.0\.0\.1|\/v1\/reports|fetch\(/);
+  }
+  assert.match(page, /mailto:wenyao@silentschool\.studio/);
   assert.match(page, /https:\/\/hijo790401\.github\.io\/semantic-firewall-causal-demo\//);
   assert.match(page, /https:\/\/github\.com\/HIJO790401\/semantic-firewall-causal-demo/);
   assert.match(page, /application\/ld\+json/);

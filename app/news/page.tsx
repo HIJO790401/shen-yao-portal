@@ -28,9 +28,11 @@ const launchFilmSchema = {
   "@type": "VideoObject",
   name: "實相上線 / Reality Goes Live",
   description: "沈耀國際實相新聞台 × 責任博物館的正式啟動前導。",
-  creator: { "@id": siteUrl("/#person") },
+  creator: { "@type": "Person", "@id": siteUrl("/#person"), name: "Wen-Yao Hsu", url: siteUrl("/zh/about") },
   thumbnailUrl: siteUrl("/media/works/reality-goes-live-16x9.png"),
-  contentUrl: "https://youtu.be/xROrsIHToIY",
+  // Source: official YouTube metadata for xROrsIHToIY, verified 2026-10-26.
+  uploadDate: "2026-04-08T01:31:07-07:00",
+  duration: "PT4M9S",
   embedUrl: "https://www.youtube-nocookie.com/embed/xROrsIHToIY",
   inLanguage: ["zh-Hant", "en"],
   isPartOf: { "@id": siteUrl("/#website") },
@@ -50,7 +52,12 @@ function archiveDate(value: string) {
   return value.slice(0, 10).replaceAll("-", ".");
 }
 
-export default async function NewsPage() {
+export default async function NewsPage({ params }: { params?: Promise<{ locale?: string }> } = {}) {
+  const locale = (await params)?.locale === "en" ? "en" : "zh";
+  const localizedLaunchFilmSchema = {
+    ...launchFilmSchema,
+    creator: { ...launchFilmSchema.creator, url: siteUrl(`/${locale}/about`) },
+  };
   let publishedPosts: Awaited<ReturnType<typeof listPublishedPosts>> = [];
   let publishedMuseum: Awaited<ReturnType<typeof listPublishedMuseumEntries>> = [];
   try { publishedPosts = await listPublishedPosts(); } catch {}
@@ -95,7 +102,7 @@ export default async function NewsPage() {
 
   return <>
     <SiteHeader />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(launchFilmSchema) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localizedLaunchFilmSchema) }} />
     <main className={styles.page}>
       <section className={styles.hero} id="guide">
         <div className={styles.heroGlow} aria-hidden="true" />

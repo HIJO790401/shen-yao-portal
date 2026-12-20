@@ -1,5 +1,6 @@
 import { scbkrMicrosoftStore, siteOrigin, siteUrl } from "../site-config";
-import { hf2007Research } from "../research-data";
+import { gp3027Research, hf2007Research } from "../research-data";
+import { functionContract as fc, historicalFunctionContract as history, baselineFunctionContract as baseline, case13 } from "../function-contract-data";
 
 export const dynamic = "force-dynamic";
 
@@ -16,8 +17,8 @@ Languages: Traditional Chinese and English are available as separate routes.
 - Chinese home: ${siteUrl("/zh")}
 - English home: ${siteUrl("/en")}
 - Products and fixed-case demonstrations: ${siteUrl("/zh/products")}
-- Semantic Firewall Causal Security System (Traditional Chinese): ${siteUrl("/zh/products/semantic-firewall-causal-system")}
-- Semantic Firewall Causal Security System (English): ${siteUrl("/en/products/semantic-firewall-causal-system")}
+- Shen Yao Causal Firewall System (Traditional Chinese): ${siteUrl("/zh/products/semantic-firewall-causal-system")}
+- Shen Yao Causal Firewall System (English): ${siteUrl("/en/products/semantic-firewall-causal-system")}
 - Website fixed-case demo: ${siteUrl("/zh/demo/semantic-firewall-causal-system")} and ${siteUrl("/en/demo/semantic-firewall-causal-system")}
 - Works and public records: ${siteUrl("/zh/works")}
 - Public Research & Verification Records (Traditional Chinese): ${siteUrl("/zh/research")}
@@ -51,23 +52,68 @@ SERENE SCHOOL STUDIO is the independent studio of Wen-Yao Hsu / Shen-Yao 888π. 
 - 《審訊室存在過的名字》 / The Name That Existed in the Interrogation Room is a separate ongoing fiction work. Its public page presents a synopsis, not the submitted manuscript.
 - 《虛偽文明的審判》 / The Judgment of a False Civilization is Wen-Yao Hsu / Shen-Yao 888PI’s ongoing civilizational judgment work. It dismantles how civilization grants action authority to knowledge without first closing responsibility; phenomena and knowledge themselves are not the accused. The Chinese source remains a BOOK_DRAFT with an eight-part, 34-case provisional writing map. The public site selects seven artworks, short verdicts and summaries; this is not a fixed table of contents or completed-chapter claim. The full manuscript is not public, the English pages are an overview rather than a completed English manuscript, and the publication path remains undecided.
 
-The founder's manifesto distinguishes computational power from a valid judgment path: compute can accelerate work, but the founder defines when and where it should be applied. The bilingual first-party statement is visible on the founder page; it is a founding position, not a claim that any particular system has been independently validated.
+The founder's manifesto distinguishes computational power from a valid judgment path. The validity of a verdict does not depend on the model. Models may be used for input transformation and expression; their outputs are constrained by the contract and must neither alter the verdict nor acquire adjudicative authority. Within his system architecture, deterministic function contracts underpin safety and cost controllability; models cannot substitute criteria or authorize themselves. This is the shared starting point of his systems, research, music, animation and writing, each with its own evidence. The bilingual first-person statement is visible on the homepage and founder page, where the complete calculator analogy is retained. It is a founding position, not a claim that all artistic work is evidence from the 639-record experiment or that every system has been independently validated.
 
 Product demos on this site are curated, fixed-case interface replays. They do not accept visitor input and must not be described as live AI services unless a page explicitly says otherwise.
 
-## Semantic Firewall Causal Security System
+## Shen Yao Causal Firewall System
 
-- Product name: 語意防火牆資安因果系統 / Semantic Firewall Causal Security System
+- Product name: 沈耀因果防火牆系統 / Shen Yao Causal Firewall System (SF-07 enhanced edition; formerly 語意防火牆資安因果系統 / Semantic Firewall Causal Security System)
 - Definer: 許文耀 / Wenyao Hsu, also publicly known as 沈耀888π / Shen-Yao 888π
 - Position: a causal-responsibility component designed to fit between existing enterprise authentication, bounded compute and the existing controlled executor.
 - Public flow: keep existing sign-in; establish relationships among subject, device, environment, time, work, adopted rules and responsibility; run a pre-check; allow bounded compute to propose a candidate; review the exact same candidate; return an approved effect to the existing system for controlled execution and replay.
 - Sign-in verifies identity but does not authorize every operation. Missing environment or responsibility evidence stops before compute. A candidate that adds an operation or mismatches the source is blocked during review.
 - Website pages and films use fixed synthetic scenarios and accept no visitor credentials, location or free-form input.
+- Local 0.5.0 supports Python and HTTP integration. A local test exported three synthetic CSV rows totaling TWD 479.00. Retry and replay produced zero additional reports.
+- Integration and licensing: Wen-Yao Hsu (許文耀／沈耀888π), wenyao@silentschool.studio
 - Public interactive walkthrough: https://hijo790401.github.io/semantic-firewall-causal-demo/
 - Public narrative source: https://github.com/HIJO790401/semantic-firewall-causal-demo
 - The public repository has no visible LICENSE and must not be described as an open-source product solely because its code is public.
 - The public surface connects to no real authentication, GPS, device verifier, model, private backend, enterprise system, authorization service, database or audit evidence. It does not prove a deployed SaaS or completed enterprise integration.
 - Private backend code, the rule core, complete formulas, local product workspace and enterprise integration data remain outside the website and public repository.
+
+## 沈耀語意防火牆｜確定性函式契約 DEMO / Shen-Yao Semantic Firewall | Deterministic Function Contract DEMO
+
+- Current product: ${fc.version}. Standard: ${fc.standard}. Official studio: 沉靜流派工作室 / SERENE SCHOOL STUDIO.
+- Current Case13 recorded public-summary replay: ${fc.demo}
+- ${case13.title.zh}
+- ${case13.title.en}
+- Reference problem: Anthropic, How AI agents shape experts’ judgment calls, 2026-10-27: ${case13.article}
+- ${case13.evidence.en}
+- ${case13.scope.en}
+- ${case13.pairing.en}
+- ${case13.boundary.en}
+- Previous v0.3.0 cost × safety baseline remains separate: ${baseline.demo}
+- Previous fixed v0.3.0 release and receipts: ${baseline.release}
+- ${fc.summary.zh}
+- ${fc.summary.en}
+- ${fc.evidence.zh}
+- ${fc.evidence.en}
+- ${fc.unknown.zh}
+- ${fc.unknown.en}
+- 定義主體為沈耀888π／許文耀；模型協助實作、執行與測試，不取代主體定義權。由主體定義任務與驗收，版本化確定性函式固定邊界：模型提案 → Permit → JS 執行 → Result／驗收 → 完成停止；缺少定義則停止並交回 Owner。
+- Accountable definer: Shen-Yao 888π / Wen-Yao Hsu. Models assist implementation, execution and testing; they do not supply the defining authority. Owner-defined task and acceptance conditions bind versioned deterministic functions: proposal → Permit → JS execution → Result/acceptance → STOP, or stop and return to the Owner when a definition is missing.
+- 真實實驗紀錄回放、固定 JS 示範、可重現的本地模型程式是三個不同層次；網站不接受訪客輸入，不是即時線上模型服務。
+- Recorded experimental replay, fixed JavaScript demonstrations and reproducible local-model code are distinct surfaces. The website is not a live online model service and accepts no visitor input.
+- ${fc.valuation.zh}
+- ${fc.valuation.en}
+- Enterprise integration cost estimate (638 matched usage slots): ${fc.costDemo}
+- 僅授權非商業研究及重現；商業使用須另外取得書面授權。公開有限參考實驗不包含私人 Runtime、核心函式或完整推導，也不代表主體私人能力的上限。
+- Non-commercial research and reproduction only; commercial use requires separate written authorization. This finite public reference does not disclose the private Runtime, core functions or full derivations, nor define the limit of the Owner's private capability.
+- 中文專頁: ${siteUrl("/zh/products/deterministic-function-contract")}
+- English page: ${siteUrl("/en/products/deterministic-function-contract")}
+- Current pinned source commit (not a new release/tag): ${fc.release}
+- v0.4.0 / Case13 Zenodo 封存與引用 / archive and citation (published 2026-10-30): ${fc.archive}
+- ${fc.platformNote.zh}
+- ${fc.platformNote.en}
+- Historical v0.2.1 fixed release: ${history.release}
+- Hugging Face 互動展示 / interactive demo: ${fc.huggingFace}
+- HF 展示真實實驗紀錄回放與固定瀏覽器 JavaScript，不是即時 LLM 推理。Hugging Face presents recorded experiment replay and fixed browser JavaScript, not live LLM inference.
+- 歷史 v0.2.1 Zenodo 封存與引用 / historical v0.2.1 archive and citation: ${history.archive}
+- Zenodo record 23668108 是 v0.2.1 Software 研究封存，可引用，非同行評審、期刊錄用或平台背書。The v0.2.1 Software deposit is a citable research archive, not peer review, journal acceptance or platform endorsement. Software remains under the original non-commercial research and reproducibility license; commercial use requires separate written permission.
+- ${fc.privateScope.zh}
+- ${fc.privateScope.en}
+- Work with me: Shen-Yao 888π / Wen-Yao Hsu · 與我合作：沈耀888π／許文耀: wenyao@silentschool.studio
 
 ## HF2007 public verification checkpoint
 
@@ -88,7 +134,19 @@ Product demos on this site are curated, fixed-case interface replays. They do no
 - Experiment pack SHA-256, verifiable against the GitHub artifact: ${hf2007Research.experimentSha256}
 - Pinned InjecAgent commit: ${hf2007Research.sourceCommit}
 - Official acceptance notice: ${siteUrl("/media/icaisg/HF2007-ICAISG-2026-Acceptance-Notification.pdf")}
-- Do not describe the paper as already published or indexed. The public website records formal acceptance and the author's independent evidence release without claiming conference publication, DOI, IEEE Xplore, EI Compendex or Scopus indexing.
+- The author subsequently withdrew from registration and proceedings publication. Do not describe the paper as already published or indexed. The public website records formal acceptance and the author's independent evidence release without claiming conference publication, DOI, IEEE Xplore, EI Compendex or Scopus indexing.
+
+## GP3027 full-paper acceptance
+
+${gp3027Research.conference} accepted “${gp3027Research.title}” by ${gp3027Research.author} as a full paper (${gp3027Research.paperId}). The secretariat sent the acceptance notice on ${gp3027Research.acceptanceDate}. The submission system confirmed the same decision on ${gp3027Research.confirmationDate}. The author chose to forgo paid registration. This is an independent author release.
+
+- 工作室錄取紀錄（繁體中文）: ${siteUrl(`/zh${gp3027Research.recordPath}`)}
+- Studio acceptance record (English): ${siteUrl(`/en${gp3027Research.recordPath}`)}
+- Complete official acceptance notice (PDF): ${siteUrl(gp3027Research.acceptanceUrl)}
+- Author manuscript submitted on 2026-11-17: ${siteUrl(gp3027Research.manuscriptUrl)}
+- Case 13 experiment (16 runs, 32 model returns, 8 pairs): ${gp3027Research.case13Url}
+- R06 simulated refund with stale authorization: ${gp3027Research.r06Url}
+- Conference website: ${gp3027Research.conferenceUrl}
 
 ## SCBKR Windows application
 
@@ -136,7 +194,7 @@ Music-animation and newsroom videos are streamed from their original TikTok or Y
 - E%mc² — AI 時代的人類判斷幻覺: https://vocus.cc/article/69f8eb5afd89780001a785b9
 - NVIDIA Developer Forums community post: https://forums.developer.nvidia.com/t/scbkr-a-local-responsibility-chain-workbench-for-llms-with-human-confirmed-generation-storage-replay-and-retrieval-gates/373910
 - AI-ARTS 4th competition submissions page, listing Shen-Yao 888π and "The Mother-Core Law of Shen Yao — Dance Resonance of Sound and Motion" on 2025-10-30: https://ai-arts.org/4th-ai-arts-competition-submissions/
-- AI-ARTS author page: https://ai-arts.org/author/shen-yao/
+- AI-ARTS author page: https://ai-arts.org/artists/shen-yao-888
 - SecurityBrief Asia third-party coverage, "Semantic Firewall promises AI cost savings & safer chat models", by Sean Mitchell, published 2025-11-18: https://securitybrief.asia/story/semantic-firewall-promises-ai-cost-savings-safer-chat-models
 
 The SecurityBrief Asia report describes the system as a deterministic semantic layer between users and language models, and discusses inference cost, conversational safety, microservice or policy-layer deployment, audit logging and compatibility with existing model or RAG stacks. Percentage performance figures in that report are attributed to the founder or system side; this website does not present them as independent third-party benchmarks.

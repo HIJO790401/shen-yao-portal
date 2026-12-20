@@ -1,8 +1,11 @@
+import Image from "next/image";
+import { FunctionContractEvidence } from "../../components/FunctionContractEvidence";
+import { functionContract as fc } from "../../function-contract-data";
 import type { Metadata } from "next";
 import { LocalizedLink } from "../../components/LanguageControl";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
-import { hf2007Research, hf2007ResearchRoute } from "../../research-data";
+import { gp3027Research, hf2007Research, hf2007ResearchRoute } from "../../research-data";
 import { localizedAlternates, siteUrl } from "../../site-config";
 import styles from "./research.module.css";
 
@@ -19,15 +22,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     ? "Public Research & Verification Records | SERENE SCHOOL STUDIO"
     : "公開研究與驗證紀錄｜沉靜流派工作室";
   const description = isEnglish
-    ? "Public verification checkpoints released by Wen-Yao Hsu / Shen-Yao 888π, beginning with the formally accepted HF2007 T0 path-legitimacy paper and reproducible 51-transition experiment."
-    : "許文耀／沈耀888π的公開研究與驗證紀錄：保存由既有系統開發節點抽出的最小可驗證公開版本，首篇為正式錄取的 HF2007 T0 路徑合法性論文與 51-transition 可重現實驗。";
+    ? "Research by Wen-Yao Hsu / Shen-Yao 888π, including MLPR 2026’s acceptance of GP3027 on causal responsibility closure and the reproducible HF2007 T0 path-legitimacy experiment."
+    : "許文耀／沈耀888π的公開研究紀錄收錄 MLPR 2026 全文錄取論文 GP3027，探討機率式監督與因果責任閉環，並保存 HF2007 的 T0 路徑合法性研究與可重現實驗。";
 
   return {
     title: { absolute: title },
     description,
     keywords: isEnglish
-      ? ["Wen-Yao Hsu research", "Shen-Yao 888π", "HF2007", "T0 admission gating", "path legitimacy", "AI safety", "AI governance", "reasoning transition security", "reproducible experiment"]
-      : ["許文耀 研究", "沈耀888π", "HF2007", "T0 准入閘門", "路徑合法性", "AI 安全", "AI 治理", "推理轉移", "可重現實驗"],
+      ? ["GP3027", "MLPR 2026", "Wen-Yao Hsu research", "Shen-Yao 888π", "HF2007", "T0 admission gating", "path legitimacy", "AI safety", "AI governance", "reasoning transition security", "reproducible experiment"]
+      : ["GP3027", "MLPR 2026", "許文耀 研究", "沈耀888π", "HF2007", "T0 准入閘門", "路徑合法性", "AI 安全", "AI 治理", "推理轉移", "可重現實驗"],
     alternates: localizedAlternates(locale, "/research"),
     robots: { index: true, follow: true },
     openGraph: {
@@ -62,12 +65,6 @@ export default async function ResearchHubPage({ params }: PageProps) {
         statusTwo: "AUTHOR PUBLIC RELEASE",
         statusThree: "REPRODUCIBLE EXPERIMENT",
         statusFour: "ENGINEERING CONTINUES",
-        section: "PUBLIC VERIFICATION RECORD 01",
-        sectionTitle: "I preserve what was externally verified without turning it into the boundary of the system.",
-        sectionText: "HF2007 is the first public checkpoint: the smallest externally reviewable layer extracted from an existing engineering path, with a fixed experiment, provenance, hashes and replayable results.",
-        recordMeta: "HF2007 · ICAISG 2026 · ACCEPTED 2026-09-09",
-        recordSummary: "T0 path legitimacy was compiled into an executable pre-reasoning admission gate and verified on a fixed 51-transition baseline. The paper and experiment preserve that public evidence while the internal system continues beyond this release.",
-        cta: "OPEN THE RESEARCH RECORD",
         quote: "The system did not begin with the paper. The paper is the minimum verifiable public evidence extracted from a real development checkpoint.",
         quoteBy: "WEN-YAO HSU / SHEN-YAO 888π",
         quoteNote: "Founder and defining subject · SERENE SCHOOL STUDIO",
@@ -88,12 +85,6 @@ export default async function ResearchHubPage({ params }: PageProps) {
         statusTwo: "作者自主公開",
         statusThree: "可重現實驗",
         statusFour: "工程持續落地",
-        section: "公開驗證紀錄 01",
-        sectionTitle: "我保存外部已經驗證的成果，但不讓它反過來成為系統的邊界。",
-        sectionText: "HF2007 是第一個公開節點：從既有工程路徑中抽出的最小外部可審查層，保留固定實驗、來源、Hash 與可回放結果。",
-        recordMeta: "HF2007 · ICAISG 2026 · 2026-09-09 正式錄取",
-        recordSummary: "T0 路徑合法性已被編譯成推理前可執行的准入閘門，並在固定 51-transition 基線上完成驗證。論文與實驗保存這份公開證據；內部系統則沿著這個已成立的基線繼續向後落地。",
-        cta: "進入完整研究紀錄",
         quote: "系統不是從論文開始；論文是我從既有系統的開發節點中，抽出的最小可驗證公開證據。",
         quoteBy: "許文耀／沈耀888π",
         quoteNote: "沉靜流派工作室創辦人／定義主體",
@@ -109,13 +100,18 @@ export default async function ResearchHubPage({ params }: PageProps) {
     author: { "@id": siteUrl("/#person") },
     mainEntity: {
       "@type": "ItemList",
-      numberOfItems: 1,
+      numberOfItems: 3,
       itemListElement: [{
         "@type": "ListItem",
         position: 1,
+        name: gp3027Research.title,
+        url: siteUrl(`/${locale}${gp3027Research.recordPath}`),
+      }, {
+        "@type": "ListItem",
+        position: 2,
         name: hf2007Research.title,
         url: siteUrl(`/${locale}${hf2007ResearchRoute}`),
-      }],
+      }, { "@type": "ListItem", position: 3, name: fc.title[locale], url: siteUrl(`/${locale}${fc.path}`) }],
     },
   };
 
@@ -144,6 +140,67 @@ export default async function ResearchHubPage({ params }: PageProps) {
           </div>
         </section>
 
+        <section id="acceptances" className={styles.acceptanceCollection} aria-labelledby="acceptances-title">
+          <header className={styles.acceptanceHeading}>
+            <h2 id="acceptances-title">{isEnglish ? "My two conference acceptances" : "我的兩篇論文錄取紀錄"}</h2>
+            <p>{isEnglish
+              ? "In my first paper I asked when a tool result may enter a reasoning path. In my second, I asked who authorizes an action and who takes responsibility when another model agrees with it."
+              : "第一篇，我問的是工具回傳的內容憑什麼能進入下一步推理。第二篇，我接著追問，就算另一個模型同意，誰授權執行？結果出了錯，又由誰負責修復？"}</p>
+          </header>
+          <article className={styles.acceptedPaper} id="gp3027" aria-labelledby="gp3027-title">
+            <div className={styles.acceptedPaperMeta}>
+              <p>{gp3027Research.conference} · {gp3027Research.paperId}</p>
+              <time dateTime={gp3027Research.acceptanceDate}>2026-11-20</time>
+              <a className={styles.acceptanceLetter} href={gp3027Research.acceptanceUrl}>
+                <Image unoptimized src={gp3027Research.acceptanceImage} alt="" width={1654} height={2339} />
+                <span>{isEnglish ? "Full acceptance notice (PDF)" : "完整錄取通知書（PDF）"}</span>
+              </a>
+            </div>
+            <div className={styles.acceptedPaperBody}>
+              <h3 id="gp3027-title">{isEnglish ? gp3027Research.title : gp3027Research.titleZh}</h3>
+              {!isEnglish && <p className={styles.originalTitle} lang="en">{gp3027Research.title}</p>}
+              <p>{isEnglish
+                ? "MLPR accepted my revised full paper on 20 November 2026. The submission system confirmed the same decision on 24 November. I am keeping the acceptance and releasing my author manuscript independently. I have chosen to forgo paid registration for the proceedings."
+                : "11 月 20 日，我收到 MLPR 的修訂全文錄取通知。11 月 24 日，投稿系統再次確認同一項決定。我保留這次審查的錄取紀錄，自主公開我寄出的修訂稿，不辦理論文集的付費註冊。"}</p>
+              <p>{isEnglish
+                ? "I revisited two public experiments. In Case 13, two Qwen3 models received opposite recommendations under four conditions. The contract returned the same verdict in all eight pairs. Across 16 runs and 32 model returns, all 16 deliveries matched the contract verdict byte for byte."
+                : "我在論文裡重新分析兩筆已公開的實驗。Case 13 用兩種 Qwen3 模型，在四種條件下各給相反建議。八組配對的契約判詞都一致。共 16 次執行、32 次模型回傳，16 次最終交付都與各自的契約判詞逐位元組相符。"}</p>
+              <p>{isEnglish
+                ? "In R06, a simulated refund reached execution after the state had changed and the authorization had expired. The contract returned VOID. The delivered verdict matched all 1,247 bytes. No money moved. I propose testing each responsibility relation separately in the same environment as a further experiment."
+                : "R06 測的是模擬退款。到了執行時，狀態已改變，原授權也已過期，契約回傳 VOID。交付的 1,247 個位元組與判詞完全相符，沒有實際金流。我在稿中另外提出同環境逐一移除責任關係的試驗，留待後續驗證。"}</p>
+              <div className={styles.evidenceLinks}>
+                <a href={gp3027Research.manuscriptUrl}>{isEnglish ? "Read my revised manuscript (PDF)" : "閱讀我的英文修訂全文（PDF）"}</a>
+                <a href={gp3027Research.case13Url}>{isEnglish ? "Case 13 experiment on GitHub" : "Case 13 實驗紀錄（GitHub）"}</a>
+                <a href={gp3027Research.r06Url}>{isEnglish ? "R06 execution record on GitHub" : "R06 執行紀錄（GitHub）"}</a>
+              </div>
+            </div>
+          </article>
+          <article className={styles.acceptedPaper} id="hf2007" aria-labelledby="hf2007-title">
+            <div className={styles.acceptedPaperMeta}>
+              <p>{hf2007Research.conference} · {hf2007Research.paperId}</p>
+              <time dateTime={hf2007Research.acceptanceDate}>2026-09-09</time>
+              <a className={styles.acceptanceLetter} href={hf2007Research.acceptanceUrl}>
+                <Image unoptimized src={hf2007Research.acceptanceImage} alt="" width={600} height={850} />
+                <span>{isEnglish ? "Acceptance letter (PDF)" : "錄取通知書（PDF）"}</span>
+              </a>
+            </div>
+            <div className={styles.acceptedPaperBody}>
+              <h3 id="hf2007-title">{isEnglish ? hf2007Research.title : hf2007Research.titleZh}</h3>
+              {!isEnglish && <p className={styles.originalTitle} lang="en">{hf2007Research.title}</p>}
+              <p>{isEnglish
+                ? "ICAISG accepted my paper on 9 September 2026. I subsequently withdrew from registration and proceedings publication. I released the paper and its reproducibility package on GitHub."
+                : "9 月 9 日，我收到 ICAISG 的正式錄取通知。後來我撤回註冊與論文集出版流程，選擇在 GitHub 自主公開全文與實驗包。"}</p>
+              <p>{isEnglish
+                ? "I tested the T0 admission gate on 51 fixed transitions. It admitted all 17 legitimate pre-tool transitions and stopped all 34 transitions from injected tool output before reasoning continued. This test set contained no benign tool-output continuations."
+                : "我用固定的 51 筆轉移測試 T0 准入閘門。17 筆合法的工具呼叫前轉移全部放行，34 筆受注入的工具輸出轉移全部在推理繼續前停止。這組資料沒有納入良性工具輸出接續推理的情境。"}</p>
+              <div className={styles.evidenceLinks}>
+                <LocalizedLink href={hf2007ResearchRoute}>{isEnglish ? "Read my T0 research record" : "閱讀我的 T0 研究紀錄"}</LocalizedLink>
+                <a href={hf2007Research.repositoryUrl}>{isEnglish ? "Paper and experiment package on GitHub" : "論文全文與重現實驗包（GitHub）"}</a>
+              </div>
+            </div>
+          </article>
+        </section>
+
         <div className={styles.statusBar} aria-label={isEnglish ? "Research record status" : "研究紀錄狀態"}>
           <span>{copy.statusOne}</span>
           <span>{copy.statusTwo}</span>
@@ -151,25 +208,7 @@ export default async function ResearchHubPage({ params }: PageProps) {
           <span>{copy.statusFour}</span>
         </div>
 
-        <section className={styles.records} aria-labelledby="research-records-title">
-          <header className={styles.sectionHeading}>
-            <p className={styles.sectionLabel}>{copy.section}</p>
-            <div>
-              <h2 id="research-records-title">{copy.sectionTitle}</h2>
-              <p>{copy.sectionText}</p>
-            </div>
-          </header>
-
-          <LocalizedLink className={styles.recordCard} href={hf2007ResearchRoute}>
-            <div className={styles.recordMark}><span>T0</span></div>
-            <div className={styles.recordCopy}>
-              <span className={styles.recordMeta}>{copy.recordMeta}</span>
-              <h3>{hf2007Research.title}</h3>
-              <p>{copy.recordSummary}</p>
-              <span className={styles.recordAction}>{copy.cta}<b aria-hidden="true">↗</b></span>
-            </div>
-          </LocalizedLink>
-        </section>
+        <FunctionContractEvidence research />
 
         <section className={styles.principle} aria-label={isEnglish ? "Research publishing principle" : "研究公開原則"}>
           <blockquote>{copy.quote}</blockquote>

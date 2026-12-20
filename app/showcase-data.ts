@@ -75,9 +75,9 @@ export const productFilms: ProductFilm[] = [
     steps: [{ key: "01", zh: "鎖定授權情境", en: "Lock license case" }, { key: "02", zh: "逐用途判定", en: "Judge each use" }, { key: "03", zh: "保留失敗條件", en: "Preserve failure conditions" }],
   },
   {
-    code: "SF-07", slug: "semantic-firewall-causal-system", index: "SF-07", name: "語意防火牆資安因果系統", nameEn: "Semantic Firewall Causal Security System", label: "FIXED SYNTHETIC CAUSAL WALKTHROUGH", status: "ready", statusZh: "九幕固定案例動畫可播放", statusEn: "NINE-SCENE FIXED CASE FILM READY",
-    headlineZh: "登入確認身分；作用資格仍須逐次核對。", headlineEn: "Sign-in confirms identity; action eligibility is still checked each time.",
-    introZh: "官網以固定合成案例重播既有登入、主體／裝置／環境／時間／工作／責任關係、前檢、有界算力候選、同一候選後審、原系統受控執行與回放；缺依據即停，候選越界即阻擋。", introEn: "A fixed synthetic case replays existing sign-in, subject/device/environment/time/work/responsibility relationships, pre-check, bounded-compute candidate, same-candidate review, controlled execution by the original system and replay. Missing evidence stops the path; an out-of-scope candidate is blocked.",
+    code: "SF-07", slug: "semantic-firewall-causal-system", index: "SF-07", name: "沈耀因果防火牆系統", nameEn: "Shen Yao Causal Firewall System", label: "FIXED SYNTHETIC CAUSAL WALKTHROUGH", status: "ready", statusZh: "九幕固定案例動畫可播放", statusEn: "NINE-SCENE FIXED CASE FILM READY",
+    headlineZh: "同一個帳號，為什麼這次匯出被擋下？", headlineEn: "Same account. Why did this export stop?",
+    introZh: "語意防火牆在計算前核對裝置、工作環境與工單。依據不足，工作暫停。算力回傳報表後，系統再核對金額和範圍。多算 0.01 元，或夾帶工單以外的操作，都無法匯出。", introEn: "Semantic Firewall checks the device, work environment and order before computation. Missing evidence pauses the job. Review blocks the export if the total is off by TWD 0.01 or the result includes an extra action.",
     formula: "EXISTING SYSTEM → SEMANTIC FIREWALL ↔ COMPUTE → CONTROLLED EXECUTOR → REPLAY", sourceRepo: "https://github.com/HIJO790401/semantic-firewall-causal-demo",
     steps: [{ key: "01", zh: "保留既有登入", en: "Keep existing sign-in" }, { key: "02", zh: "核對六項關係", en: "Check six relationships" }, { key: "03", zh: "缺依據先停止", en: "Stop on missing evidence" }, { key: "04", zh: "有界算力只提候選", en: "Bounded compute proposes only" }, { key: "05", zh: "後審同一候選", en: "Review the same candidate" }, { key: "06", zh: "原系統受控執行", en: "Original system executes" }, { key: "07", zh: "保留回放紀錄", en: "Preserve replay record" }],
   },

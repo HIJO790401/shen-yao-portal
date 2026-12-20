@@ -7,8 +7,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: { absolute: isEnglish ? "Public Resume | Wen-Yao Hsu / Shen-Yao 888π | SERENE SCHOOL STUDIO" : "公開履歷｜許文耀／沈耀888π｜沉靜流派工作室" },
     description: isEnglish
-      ? "A source-labelled public resume covering the formal acceptance of ICAISG 2026 paper HF2007, Wen-Yao Hsu's SCBKR Windows application on Microsoft Store, independent systems architecture, Semantic Firewall, writing, animation and music."
-      : "許文耀／沈耀888π的可查證公開履歷：ICAISG 2026 論文 HF2007 正式錄取、SCBKR Windows 應用、獨立系統架構、語意防火牆、文章、動畫與音樂。",
+      ? "Wen-Yao Hsu’s public resume includes full paper GP3027 accepted by MLPR 2026, paper HF2007 accepted by ICAISG 2026, the SCBKR Windows application on Microsoft Store, Semantic Firewall and creative works."
+      : "許文耀／沈耀888π的公開履歷，收錄 MLPR 2026 全文錄取（GP3027）、ICAISG 2026 論文錄取（HF2007）、SCBKR Windows 應用、獨立系統架構、語意防火牆、文章、動畫與音樂。",
     alternates: {
       canonical: isEnglish ? "/en/resume" : "/zh/resume",
       languages: { "zh-Hant": "/zh/resume", en: "/en/resume", "x-default": "/zh/resume" },

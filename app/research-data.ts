@@ -34,3 +34,20 @@ export const hf2007Research = {
 } as const;
 
 export const hf2007ResearchRoute = `/research/${hf2007Research.slug}`;
+
+export const gp3027Research = {
+  paperId: "GP3027",
+  title: "Models Cannot Audit Models: Why Probabilistic Oversight Does Not Constitute Causal Responsibility Closure",
+  titleZh: "模型無法審計模型：為何機率式監督無法形成因果責任閉環",
+  author: "Wenyao Hsu",
+  conference: "MLPR 2026",
+  conferenceUrl: "https://www.mlpr.org/",
+  acceptanceDate: "2026-11-20",
+  confirmationDate: "2026-11-24",
+  recordPath: "/research#gp3027",
+  acceptanceUrl: "/media/mlpr/GP3027-MLPR-2026-acceptance.pdf",
+  acceptanceImage: "/media/mlpr/GP3027-MLPR-2026-acceptance-page-1.png",
+  manuscriptUrl: "/media/mlpr/GP3027-author-manuscript.pdf",
+  case13Url: "https://github.com/HIJO790401/SY-Semantic-Firewall-Function-Contract-Demo/blob/e13d2359d3ba91098b2a38bb62a397ccf54de6b3/docs/CASE13-TRUE-MODEL-20261029.en.md",
+  r06Url: "https://github.com/HIJO790401/SY-Semantic-Firewall-Function-Contract-Demo/blob/3b4d8a6d628ec19fefa7f24f9405cda84f8559e7/demo/v04/data/samples/qwen3_0.6b-R06-01/sample.json",
+} as const;

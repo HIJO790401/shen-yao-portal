@@ -1,3 +1,6 @@
+import { SF07Upgrade } from "@/app/components/SF07Upgrade";
+import { SF07_TITLE_ZH, SF07_TITLE_EN, SF07_SUBTITLE_ZH, SF07_SUBTITLE_EN } from "@/app/sf07-upgrade";
+import { AuthorizationReplayLink } from "@/app/components/AuthorizationReplayLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductFilmStage } from "@/app/components/ProductFilmStage";
@@ -23,23 +26,36 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ProductFilmPage({ params }: { params: Promise<{ slug: string }> }) {
   const film = findFilm((await params).slug);
   if (!film) notFound();
+  const controlledExport = film.slug === "semantic-firewall-causal-system";
   const ready = film.status === "ready";
   const architecture = film.presentation === "architecture";
   return <><SiteHeader/><main className="subpage demo-page">
     <section className="demo-hero film-hero">
       <div>
         <p className="eyebrow"><span>PRODUCT FILM {film.index}</span> {film.label}</p>
-        <h1><Lang zh={film.headlineZh} en={film.headlineEn}/></h1>
+        <h1><Lang zh={film.slug === "semantic-firewall-causal-system" ? SF07_TITLE_ZH : film.headlineZh} en={film.slug === "semantic-firewall-causal-system" ? SF07_TITLE_EN : film.headlineEn}/></h1>
+        {controlledExport && <p><Lang zh={SF07_SUBTITLE_ZH} en={SF07_SUBTITLE_EN} /></p>}
         <p><Lang zh={film.introZh} en={film.introEn}/></p>
         <small className="autoplay-note"><Lang
           zh={architecture ? "不用輸入資料。候選架構動畫會自動循環，可在播放器內暫停或重播。" : ready ? "不用輸入資料。固定案例會自動循環，可在播放器內暫停或重播。" : "本項目尚未通過動畫資格；頁面只公開修復或暫緩原因。"}
           en={architecture ? "No input required. The candidate architecture film loops automatically and can be paused or replayed." : ready ? "No input required. The fixed case loops automatically and can be paused or replayed." : "This item has not passed the motion gate; only its repair or deferral reason is shown."}
         /></small>
+        {controlledExport && <div className="actions" style={{display:"flex",flexWrap:"wrap",gap:"0.8rem",marginTop:"1.5rem"}}>
+          <a className="button primary" href="https://hijo790401.github.io/semantic-firewall-causal-demo/"><Lang zh="試用六種匯出情境" en="Try six export scenarios"/></a>
+          <a className="button ghost" href="mailto:wenyao@silentschool.studio"><Lang zh="聯絡許文耀談合作" en="Contact Wen-Yao Hsu"/></a>
+        </div>}
       </div>
+      {film.slug === "wif-pay" && <p><AuthorizationReplayLink /></p>}
       <ProductFilmStage film={film}/>
     </section>
+    {film.slug === "semantic-firewall-causal-system" && <SF07Upgrade demo />}
     <section className="demo-explain section-pad">
-      <p className="section-index"><Lang zh={architecture ? "四個核心閘門" : ready ? "三步看懂" : "目前處理閘門"} en={architecture ? "FOUR CORE GATES" : ready ? "UNDERSTAND IN THREE STEPS" : "CURRENT CONSTRUCTION GATE"}/></p>
+      {controlledExport && <div style={{maxWidth:"52rem",marginBottom:"2.5rem"}}>
+        <p className="section-index">0.5.0 · PYTHON / HTTP API</p>
+        <h2><Lang zh="三筆明細，一份報表，重送不重複匯出。" en="Three rows. One report. No duplicate on retry."/></h2>
+        <p style={{fontSize:"1.0625rem",lineHeight:1.8,marginTop:"1rem"}}><Lang zh="本機實測由另一支程式透過 HTTP API 提交工單，三筆合成 CSV 明細合計 TWD 479.00。Chrome 下載的報表逐筆相符。重送與回放都沒有新增報表。企業可嵌入 Python 組件，沿用現有登入與執行器。" en="In a local test, a separate client submitted the work order over HTTP. All three synthetic CSV rows matched the report downloaded in Chrome, totaling TWD 479.00. Retry and replay created zero additional reports. Embed the Python component to keep your existing sign-in and executor."/></p>
+      </div>}
+      <p className="section-index"><Lang zh={controlledExport ? "從登入到回放的七個步驟" : architecture ? "四個核心閘門" : ready ? "三步看懂" : "目前處理閘門"} en={controlledExport ? "SEVEN STEPS FROM SIGN-IN TO REPLAY" : architecture ? "FOUR CORE GATES" : ready ? "UNDERSTAND IN THREE STEPS" : "CURRENT CONSTRUCTION GATE"}/></p>
       <div className="steps">{film.steps.map(step=><article key={step.key}><span>{step.key}</span><h2><Lang zh={step.zh} en={step.en}/></h2></article>)}</div>
       <div className="formula">{film.formula}</div>
       <div className="actions">

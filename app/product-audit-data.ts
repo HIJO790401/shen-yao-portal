@@ -1,3 +1,4 @@
+import { functionContract as fc } from "./function-contract-data";
 import { scbkrMicrosoftStore } from "./site-config";
 
 export type ProductStatus = "verified" | "prototype" | "fixed" | "repair" | "deferred";
@@ -18,6 +19,8 @@ export type AuditedProduct = {
   repo: string;
   storeUrl?: string;
   detailHref?: string;
+  replayUrl?: string;
+  releaseUrl?: string;
 };
 
 export type ProductFamily = {
@@ -36,22 +39,34 @@ export const productFamilies: ProductFamily[] = [
     index: "01",
     titleZh: "語意防火牆系統族",
     titleEn: "Semantic Firewall Family",
-    introZh: "不是七套同質的 AI 引擎，而是資安因果接入、總體原型、規則掃描、反詐治理、固定案例與領域邊界的不同層級。",
-    introEn: "Not seven equivalent AI engines, but distinct layers: causal-security integration, system concept, rule scanning, anti-scam governance, fixed cases and domain boundaries.",
+    introZh: "不是同質的 AI 引擎，而是版本函式契約、資安因果接入、總體原型、規則掃描、反詐治理、固定案例與領域邊界的不同層級。",
+    introEn: "Not equivalent AI engines, but distinct layers: versioned function contracts, causal-security integration, system concept, rule scanning, anti-scam governance, fixed cases and domain boundaries.",
     products: [
       {
+        code: "SF-08",
+        titleZh: fc.title.zh, titleEn: fc.title.en,
+        status: "verified",
+        statusZh: "作者工程實驗｜真實收據回放",
+        statusEn: "AUTHOR EXPERIMENT · RECORDED RECEIPTS",
+        actualZh: fc.summary.zh, actualEn: fc.summary.en,
+        boundaryZh: fc.boundary.zh, boundaryEn: fc.boundary.en,
+        motionZh: "重播已公開測試紀錄，不生成訪客任務、不冒充即時模型。先看證據，再談明確定義的商業交付。",
+        motionEn: "Replay published test records, without visitor tasks or simulated live inference. Evidence first, then explicitly defined commercial delivery.",
+        repo: fc.repo, detailHref: fc.path, replayUrl: fc.demo, releaseUrl: fc.release,
+      },
+      {
         code: "SF-07",
-        titleZh: "語意防火牆資安因果系統",
-        titleEn: "Semantic Firewall Causal Security System",
+        titleZh: "沈耀因果防火牆系統",
+        titleEn: "Shen Yao Causal Firewall System",
         status: "fixed",
-        statusZh: "公開合成敘事／接入架構",
-        statusEn: "PUBLIC SYNTHETIC WALKTHROUGH",
-        actualZh: "保留既有登入，再依已採納的主體規則核對主體、裝置、環境、時間、工作、規則與責任；前檢後，算力只能提出有界候選，同一候選須經後審才交回原系統受控執行與回放。",
-        actualEn: "It keeps existing sign-in, evaluates subject, device, environment, time, work, rules and responsibility under adopted subject rules, then limits compute to a candidate that must pass same-candidate review before controlled execution and replay.",
-        boundaryZh: "公開頁只使用固定合成資料；沒有收集帳密、真實位置、模型連線、私人後端、即時核驗或真實授權，也不代表已完成企業接入或 SaaS。",
-        boundaryEn: "The public surface uses fixed synthetic data only. It collects no credentials or real location, connects to no model or private backend, performs no live verification or authorization, and does not claim a completed enterprise integration or SaaS.",
-        motionZh: "沿用公開互動導覽的七段關係流程與視覺語法，在官網以無輸入固定情境重播；原公開 Demo 設計與檔案不修改。",
-        motionEn: "Replay the public walkthrough's seven-stage relationship flow and visual language as a no-input website fixture, without modifying the original public demo design or files.",
+        statusZh: "本機版 0.5.0 · Python 與 HTTP API",
+        statusEn: "LOCAL 0.5.0 · PYTHON AND HTTP API",
+        actualZh: "保留既有登入，核對主體、裝置、環境、時間、工作、規則與責任。依據不足先暫停，報表算錯或多帶操作就拒絕匯出。同一筆請求只匯出一次。",
+        actualEn: "Keep existing sign-in. Missing evidence pauses computation. Same-candidate review blocks incorrect totals or extra actions. One request produces one report.",
+        boundaryZh: "公開導覽採用固定合成資料。本機版已完成 CSV 報表產出、下載、重送與回放測試。",
+        boundaryEn: "The public demo uses fixed synthetic data with no live verification or authorization. The local build was tested for CSV report creation, download, retry and replay.",
+        motionZh: "觀看七步流程動畫，或在互動示範中比較六種匯出情境。",
+        motionEn: "Watch the seven steps or compare six export scenarios in the interactive demo.",
         repo: "https://github.com/HIJO790401/semantic-firewall-causal-demo",
         detailHref: "/products/semantic-firewall-causal-system",
       },

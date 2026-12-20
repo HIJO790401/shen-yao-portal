@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { absolute: title },
     description,
     alternates: { canonical: isEnglish ? "/en" : "/zh", languages: { "zh-Hant": "/zh", en: "/en" } },
-    openGraph: { title, description, url: isEnglish ? "/en" : "/zh", locale: isEnglish ? "en_US" : "zh_TW", alternateLocale: isEnglish ? "zh_TW" : "en_US" },
+    openGraph: { title, description, url: isEnglish ? "/en" : "/zh", locale: isEnglish ? "en_US" : "zh_TW", alternateLocale: isEnglish ? "zh_TW" : "en_US", images: [{ url: "/og.png", width: 1200, height: 630, alt: "SERENE SCHOOL STUDIO water-drop identity" }] },
   };
 }
 
