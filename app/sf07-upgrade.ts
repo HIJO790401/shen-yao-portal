@@ -2,6 +2,8 @@ export const SF07_TITLE_ZH = "沈耀因果防火牆系統";
 export const SF07_TITLE_EN = "Shen Yao Causal Firewall System";
 export const SF07_SUBTITLE_ZH = "SF-07 語意防火牆資安因果系統加強版";
 export const SF07_SUBTITLE_EN = "SF-07 · Enhanced edition of the Semantic Firewall Causal Security System";
+export const SF07_POSITIONING_ZH = "帳號不等於人。只認本地收據與本人在場，不認遠端憑證。";
+export const SF07_POSITIONING_EN = "An account is not a person. Only a local receipt and the person's presence count; remote credentials do not.";
 export const SF07_CASES = [
   { id:"local-receipt", rule:["本地收據強制閘","Local receipt gate"], design:["因果交代是主張，報備是通知；可核對的本地收據與這一次裝置啟動才是證據。缺任何一項就不放行。","A causal explanation is a claim, and a report is a notice. The gate requires both a verifiable local receipt and evidence that the device was activated for this request."], scene:["合成工單已報備，裝置已啟動，但沒有本地收據。結果：停止，不接受文字補位。","The test request was reported and the device was activated, but the local receipt is missing. Result: stop; a written explanation cannot replace that receipt."] },
   { id:"private-receipt", rule:["隱密本地收據","Private local receipt"], design:["模型只收到符合或停止的結果，不取得收據原文、原始定位或儲存路徑。取回、銷毀與重新綁定權由主體本人保留。","The model receives only a match-or-stop result, not the receipt, raw location or storage path. The responsible person retains control over retrieval, deletion and rebinding."], scene:["合成收據核對符合，但請求把原始紀錄交給模型。結果：只回核對狀態，拒絕揭露。","The synthetic receipt matches, but the request asks for the raw record. Result: return only the check status; disclose no record."] },

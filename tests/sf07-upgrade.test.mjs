@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { getDemoFixture } from "../app/demo-fixtures.ts";
 import { CONTACT_EMAIL, buildContactMailto } from "../app/contact-mailto.ts";
-import { SF07_CASES, SF07_BOUNDARY_EN, SF07_BOUNDARY_ZH } from "../app/sf07-upgrade.ts";
+import { SF07_CASES, SF07_BOUNDARY_EN, SF07_BOUNDARY_ZH, SF07_POSITIONING_ZH, SF07_POSITIONING_EN } from "../app/sf07-upgrade.ts";
 const read = p => readFile(new URL(`../${p}`, import.meta.url), "utf8");
 
 test("exactly seven fixed, bilingual cases with unique stable identifiers", () => {
@@ -31,4 +31,21 @@ test("public contact uses the studio mailbox without changing owner sign-in", as
     assert.match(buildContactMailto({ locale,name:"Sample",replyEmail:"sample@example.com",topicLabel:"Test",subject:"",message:"Test" }),/^mailto:wenyao@silentschool\.studio\?/);
   }
   assert.match(await read("app/studio-auth.ts"),/ken0963521@gmail\.com/);
+});
+
+test("puts the exact bilingual positioning between the SF-07 badge and existing hero copy", async () => {
+  assert.equal(SF07_POSITIONING_ZH, "帳號不等於人。只認本地收據與本人在場，不認遠端憑證。");
+  assert.equal(SF07_POSITIONING_EN, "An account is not a person. Only a local receipt and the person's presence count; remote credentials do not.");
+  const product = await read("app/products/semantic-firewall-causal-system/page.tsx");
+  const demo = await read("app/demo/[slug]/page.tsx");
+  const badge = "zh={SF07_SUBTITLE_ZH} en={SF07_SUBTITLE_EN}";
+  const positioning = "zh={SF07_POSITIONING_ZH} en={SF07_POSITIONING_EN}";
+  for (const [page, historical] of [[product, "登入成功，只確認你是誰。匯出前，還要核對工單。"], [demo, "zh={film.introZh} en={film.introEn}"]]) {
+    const title = page.indexOf("<h1>");
+    const badgeAt = page.indexOf(badge);
+    const positioningAt = page.indexOf(positioning);
+    assert.ok(title >= 0 && title < badgeAt && badgeAt < positioningAt && positioningAt < page.indexOf(historical));
+  }
+  assert.match(demo, /\{controlledExport && <p><strong><Lang zh=\{SF07_POSITIONING_ZH\} en=\{SF07_POSITIONING_EN\}/);
+  assert.match(product, /Successful sign-in verifies who you are\. Each export needs its own approval\./);
 });

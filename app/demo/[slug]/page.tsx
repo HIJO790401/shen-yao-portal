@@ -1,5 +1,5 @@
 import { SF07Upgrade } from "@/app/components/SF07Upgrade";
-import { SF07_TITLE_ZH, SF07_TITLE_EN, SF07_SUBTITLE_ZH, SF07_SUBTITLE_EN } from "@/app/sf07-upgrade";
+import { SF07_TITLE_ZH, SF07_TITLE_EN, SF07_SUBTITLE_ZH, SF07_SUBTITLE_EN, SF07_POSITIONING_ZH, SF07_POSITIONING_EN } from "@/app/sf07-upgrade";
 import { AuthorizationReplayLink } from "@/app/components/AuthorizationReplayLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -35,6 +35,7 @@ export default async function ProductFilmPage({ params }: { params: Promise<{ sl
         <p className="eyebrow"><span>PRODUCT FILM {film.index}</span> {film.label}</p>
         <h1><Lang zh={film.slug === "semantic-firewall-causal-system" ? SF07_TITLE_ZH : film.headlineZh} en={film.slug === "semantic-firewall-causal-system" ? SF07_TITLE_EN : film.headlineEn}/></h1>
         {controlledExport && <p><Lang zh={SF07_SUBTITLE_ZH} en={SF07_SUBTITLE_EN} /></p>}
+        {controlledExport && <p><strong><Lang zh={SF07_POSITIONING_ZH} en={SF07_POSITIONING_EN} /></strong></p>}
         <p><Lang zh={film.introZh} en={film.introEn}/></p>
         <small className="autoplay-note"><Lang
           zh={architecture ? "不用輸入資料。候選架構動畫會自動循環，可在播放器內暫停或重播。" : ready ? "不用輸入資料。固定案例會自動循環，可在播放器內暫停或重播。" : "本項目尚未通過動畫資格；頁面只公開修復或暫緩原因。"}

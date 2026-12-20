@@ -1,5 +1,5 @@
 import { SF07Upgrade } from "@/app/components/SF07Upgrade";
-import { SF07_TITLE_ZH, SF07_TITLE_EN, SF07_SUBTITLE_ZH, SF07_SUBTITLE_EN } from "@/app/sf07-upgrade";
+import { SF07_TITLE_ZH, SF07_TITLE_EN, SF07_SUBTITLE_ZH, SF07_SUBTITLE_EN, SF07_POSITIONING_ZH, SF07_POSITIONING_EN } from "@/app/sf07-upgrade";
 import { AuthorizationReplayLink } from "@/app/components/AuthorizationReplayLink";
 import type { Metadata } from "next";
 import { Lang, LocalizedLink } from "../../components/LanguageControl";
@@ -128,7 +128,8 @@ export function SemanticFirewallCausalSystemContent({ locale }: { locale: "zh" |
             <p className={styles.eyebrow}>SEMANTIC FIREWALL · CAUSAL SECURITY SYSTEM</p>
             <h1><Lang zh={SF07_TITLE_ZH} en={SF07_TITLE_EN} /></h1>
             <p><Lang zh={SF07_SUBTITLE_ZH} en={SF07_SUBTITLE_EN} /></p>
-            <p className={styles.decree}><Lang
+            <p className={styles.decree}><Lang zh={SF07_POSITIONING_ZH} en={SF07_POSITIONING_EN} /></p>
+            <p className={styles.lead}><Lang
               zh="登入成功，只確認你是誰。匯出前，還要核對工單。"
               en="Successful sign-in verifies who you are. Each export needs its own approval."
             /></p>
