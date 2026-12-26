@@ -1,0 +1,14 @@
+task_id: TASK-20261226-SCBKR-POSITIONING
+owner: 許文耀／沈耀888π
+scope: Bilingual SCBKR product positioning, version, public links and discovery text
+source: HIJO790401/shen-yao-portal
+baseline: 134a91edff9dc77ee13c72bcf5b496f3592020c9
+acceptance:
+  - Distinguish Windows FREE 2.3.3 rule scope from custom integration and project acceptance
+  - Explain user approval, text matching, output review, limits and external model costs
+  - Provide independent Store, synthetic example and commercial contact destinations
+  - Preserve existing demos, CMS, access, storage, brand, product attribution and domain
+  - Exclude private implementation, planning files, identities of private agents and personal data
+  - Check type safety, lint, build, full test suite, desktop, mobile and public URLs
+cost: No new paid service
+release: Owner requested official SCBKR website publication on the current production site

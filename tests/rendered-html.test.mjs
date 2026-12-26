@@ -717,7 +717,7 @@ test("keeps Chinese and English search copy distinct without changing site struc
     assert.match(page, /title: isEnglish \? \{ absolute:/);
     assert.match(page, /openGraph: .*title: title as string/);
   }
-  assert.match(localizedDemo, /SCBKR 2\.3\.1 \| AI Safety & Responsibility Governance/);
+  assert.match(localizedDemo, /SCBKR 2\.3\.3 \| AI Safety & Responsibility Governance/);
   assert.match(sitemap, /bilingualSearchCopyUpdated/);
 });
 
@@ -731,8 +731,8 @@ test("keeps the AI responsibility-chain explainer indexable and the mobile newsr
   assert.match(demo, /What is an AI responsibility chain\?/);
   assert.match(demo, /Microsoft Store 頁面證明應用已公開提供/);
   assert.match(demo, /不等於第三方安全認證/);
-  assert.match(localizedMeta, /SCBKR 2\.3\.1 \| AI Safety & Responsibility Governance/);
-  assert.match(localizedMeta, /SCBKR 2\.3\.1｜AI 安全與責任鏈治理/);
+  assert.match(localizedMeta, /SCBKR 2\.3\.3 \| AI Safety & Responsibility Governance/);
+  assert.match(localizedMeta, /SCBKR 2\.3\.3｜AI 安全與責任鏈治理/);
   assert.match(localizedMeta, /localizedAlternates\(locale, path\)/);
   assert.match(newsCss, /\.kicker > span:first-child \{/);
   assert.doesNotMatch(newsCss, /\.kicker > span \{/);

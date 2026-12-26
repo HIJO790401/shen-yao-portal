@@ -1,0 +1,7 @@
+repository: HIJO790401/shen-yao-portal
+github_main: 134a91edff9dc77ee13c72bcf5b496f3592020c9
+sites_version: 31
+sites_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_a445a5255d5c81919ae1520f87d764d5
+sites_commit: a6b356d1e7cccc2acc7db64c8662bbbad138264d
+restore: Redeploy the retained version if authorized. Revert the scoped source change with a new commit and verify both locales.
+data_migration: none

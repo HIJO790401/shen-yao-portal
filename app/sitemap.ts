@@ -66,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add(routeSpec("/research/hf2007-t0-path-legitimacy", gp3027RecordUpdated, "weekly", 0.94));
   add(routeSpec("/novel/interrogation-room", new Date("2026-10-05T00:00:00+08:00"), "monthly", 0.76));
   for (const { slug } of productFilms) {
-    if (isPublicSlug(slug)) add(routeSpec(`/demo/${slug}`, slug === "semantic-firewall-causal-system" ? causalSecurityUpdated : slug === "scbkr" ? bilingualSearchCopyUpdated : updated, "monthly", slug === "semantic-firewall-causal-system" ? 0.84 : 0.72));
+    if (isPublicSlug(slug)) add(routeSpec(`/demo/${slug}`, slug === "semantic-firewall-causal-system" ? causalSecurityUpdated : slug === "scbkr" ? "2026-12-26" : updated, "monthly", slug === "semantic-firewall-causal-system" ? 0.84 : 0.72));
   }
   for (const report of archiveReports) {
     if (isPublicSlug(report.slug)) {

@@ -1,0 +1,30 @@
+scope: SCBKR 2.3.3 bilingual product positioning
+baseline_github: 134a91edff9dc77ee13c72bcf5b496f3592020c9
+baseline_sites: 31
+verification_date: "2026-12-26"
+store:
+  product: 9N1SMMBL6J4D
+  package: 2.3.3.0 x64
+  catalog_regions_checked: [TW, US]
+  distribution_limit: Catalog results do not verify every device or region.
+local:
+  typecheck: PASS
+  lint: PASS
+  build: PASS
+  tests: 83/83
+  first_run: Fixed a test syntax error and moved the SCBKR component after the shared demo code. Original SF-07 assertions retained.
+  worker_readback: 10/10
+  viewport_sizes: [1440x950, 390x844]
+  pages_checked: [zh/demo/scbkr, en/demo/scbkr, zh/products, en/products, zh, zh/news, studio]
+  language_switch: PASS
+  detail_navigation: PASS
+  overflow: none
+  store_example_and_mailto: PASS
+  contact_and_museum_links: present
+privacy:
+  new_content_and_file_list: reviewed
+  client_sourcemaps: none
+  new_private_markers: none
+  preexisting_credits: unchanged
+scope_exclusions: [CMS writes, real email transmission, model deployment, Store changes, dependency upgrades, domain or audience changes]
+installation_notes: npm reported 22 advisories including 3 critical in the unchanged dependency set. Deployment applicability not assessed in this copy update.

@@ -156,9 +156,10 @@ ${gp3027Research.conference} accepted “${gp3027Research.title}” by ${gp3027R
 - Publisher shown by Microsoft Store: ${scbkrMicrosoftStore.publisher}
 - Developer shown by Microsoft Store: ${scbkrMicrosoftStore.developer}
 - Public state: available free as a Windows application on Microsoft Store since ${scbkrMicrosoftStore.datePublished}.
-- Current public Windows version verified on 2026-10-03: 2.3.1.0 (FREE).
-- SCBKR is a local AI responsibility-chain and rule-governance application. Version 2.3.1 adds user-signed deterministic rule-applicability triggers and applicability receipts; similarity retrieval suggests candidates but does not activate a rule.
-- Rule revisions receive source and evidence rechecks at confirmation. Stale or untraceable drafts stop before storage. User signature remains required; VECTOR is recall-only, not formal authority.
+- The Taiwan and US Microsoft Store catalogs listed Windows FREE 2.3.3.0 x64 on 2026-12-26.
+- Connect a local model or a compatible API. The user signs trigger text and reply types. Similarity retrieval suggests candidates but does not activate a rule. Stale or untraceable drafts stop before storage.
+- Eye Gate checks eligible replies against matching rules. It blocks detected violations and returns uncertain cases for human review. This does not verify outside facts or authorize actions. External model use may transmit relevant content and incur provider fees.
+- Commercial projects can explore connecting team roles, model APIs, approval steps and replayable records. Scope and acceptance tests are agreed per project. These integrations are separate from the free app.
 - Installation availability remains subject to Microsoft Store region and device compatibility.
 - The website product film is a separate surface and remains pending the Owner's animation asset.
 - Independent offline synthetic API example (Python): ${scbkrExampleUrl}. The Windows application is distributed separately through Microsoft Store.

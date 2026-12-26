@@ -1,0 +1,27 @@
+task: TASK-20261226-SCBKR-POSITIONING
+status: PRODUCTION_DEPLOYED
+production: https://silentschool.studio
+product_zh: https://silentschool.studio/zh/demo/scbkr
+product_en: https://silentschool.studio/en/demo/scbkr
+scope: Public product description, navigation labels, contact link and discovery text
+version: 32
+version_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_86ee322188e08191b06f013d97f0beb2
+deployment_id: appgdep_6b2fc2921dbc8191ad7fa65c0e61b267
+updated_at_utc: "2026-12-26T13:35:27.852954+00:00"
+sites_source_commit: ad4d8ee8d17845683ebb468b53f74dea9d19045c
+upload_sha256: 60950e2203fe066d5a35bea25614a081af99535ab96feddf171bf19914ba2537
+provider_archive: "sha256:8425050e802ddbabc40c938d4b413bd6f85f1cc12a2450ed4c7b234e6c2571b4"
+rollback_version: 31
+verification: .pi1/tasks/TASK-20261226-SCBKR-POSITIONING/evidence/local.yaml
+live_readback:
+  current_audience: public
+  owner_studio: sign-in required in same browser session
+  bilingual_homepage_and_catalog: PASS
+  bilingual_catalog_click_to_product: PASS
+  desktop_and_mobile_product_layout: PASS
+  language_switch: PASS
+  llms_txt: PASS
+  destinations: Store, synthetic API example and email link inspected without sending a message
+  cli_http: Cloudflare challenge returned 403. Direct unauthenticated browser navigation succeeded.
+preserved: Demo behavior, Store listing, domain, hosting audience and CMS data
+owner_visual_signoff: pending

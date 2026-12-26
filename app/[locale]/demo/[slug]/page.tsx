@@ -21,14 +21,14 @@ export async function generateMetadata({
 
   const architecture = film.presentation === "architecture";
   const title = slug === "scbkr"
-    ? locale === "en" ? "SCBKR 2.3.1 | AI Safety & Responsibility Governance" : "SCBKR 2.3.1｜AI 安全與責任鏈治理"
+    ? locale === "en" ? "SCBKR 2.3.3 | AI Safety & Responsibility Governance" : "SCBKR 2.3.3｜AI 安全與責任鏈治理"
     : locale === "en"
       ? `${film.nameEn} | ${architecture ? "Candidate architecture film" : film.status === "ready" ? "Fixed-case demo" : "Demo status"}`
       : `${film.name}｜${architecture ? "候選架構動畫" : film.status === "ready" ? "固定案例 DEMO" : "展示狀態"}`;
   const description = slug === "scbkr"
     ? locale === "en"
-      ? "Wen-Yao Hsu's SCBKR 2.3.1 for AI safety and governance: a local responsibility-chain app with human-signed rules, deterministic applicability and evidence rechecks before storage."
-      : "許文耀／沈耀888π 的 SCBKR 責任鏈語言模型 2.3.1：以使用者簽名規則、明確適用條件與證據重查支援本地 AI 安全與治理。"
+      ? "Wen-Yao Hsu's free Windows app checks AI replies against rules you sign. Compare Eye Gate with project-based integration for team approvals and audits."
+      : "許文耀／沈耀888π 的 SCBKR 2.3.3 免費版能依簽名規則檢查 AI 回答。了解 Eye Gate 的適用範圍，以及企業如何洽談模型、簽核與稽核整合。"
     : locale === "en" ? film.introEn : film.introZh;
   const path = `/demo/${slug}`;
 

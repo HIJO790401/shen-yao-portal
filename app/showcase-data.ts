@@ -82,11 +82,11 @@ export const productFilms: ProductFilm[] = [
     steps: [{ key: "01", zh: "保留既有登入", en: "Keep existing sign-in" }, { key: "02", zh: "核對六項關係", en: "Check six relationships" }, { key: "03", zh: "缺依據先停止", en: "Stop on missing evidence" }, { key: "04", zh: "有界算力只提候選", en: "Bounded compute proposes only" }, { key: "05", zh: "後審同一候選", en: "Review the same candidate" }, { key: "06", zh: "原系統受控執行", en: "Original system executes" }, { key: "07", zh: "保留回放紀錄", en: "Preserve replay record" }],
   },
   {
-    code: "RG-01", slug: "scbkr", index: "RG-01", name: "SCBKR 責任鏈語言模型", nameEn: "SCBKR Responsibility Chain Language Model", label: "2.3.1 FREE · MICROSOFT STORE · MOTION DEFERRED", status: "deferred", statusZh: "2.3.1 FREE 已上架／動畫暫緩", statusEn: "2.3.1 FREE LIVE · MOTION DEFERRED",
-    headlineZh: "一般 AI 聊天，加上由使用者建立、修改、簽名與承擔的責任規則鏈。", headlineEn: "General AI chat plus a responsibility-rule chain authored, edited, signed and owned by the user.",
-    introZh: "公開 2.3.1 FREE 版以硬路由分類輸入，由已連線模型草擬 S／C／B／K／R，交 Kernel Validator 檢查；規則須由使用者簽名並具備明確適用條件，相似檢索只召回候選。確認時重查來源與證據，過期或不可追溯的草稿停止入庫。Microsoft Store 提供 Windows 應用，GitHub 提供離線合成 API 範例。官網動畫仍暫緩。", introEn: "The public 2.3.1 FREE edition routes input and lets a connected model draft S/C/B/K/R for Kernel validation. User-signed rules need explicit applicability conditions; similarity retrieves candidates only. Sources and evidence are rechecked at confirmation, and stale or untraceable drafts stop before storage. Microsoft Store offers the Windows app. GitHub hosts an offline synthetic API example. The website film remains deferred.",
-    formula: "INPUT → HARD ROUTER → MODEL DRAFT S/C/B/K/R → KERNEL VALIDATOR → USER EDIT + SIGN → FOUR STORES → REPLAY", sourceRepo: scbkrExampleUrl, storeUrl: scbkrMicrosoftStore.url,
-    steps: [{ key: "R", zh: "硬路由先分類輸入", en: "Hard-route the input" }, { key: "K", zh: "模型草擬、核心檢查", en: "Model drafts, kernel validates" }, { key: "S", zh: "只有使用者能修改與簽名", en: "Only the user edits and signs" }, { key: "4", zh: "四庫編譯與回放", en: "Compile four stores and replay" }],
+    code: "RG-01", slug: "scbkr", index: "RG-01", name: "SCBKR 責任鏈語言模型", nameEn: "SCBKR Responsibility Chain Language Model", label: "2.3.3 FREE · MICROSOFT STORE · MOTION DEFERRED", status: "deferred", statusZh: "2.3.3 FREE 已上架／動畫暫緩", statusEn: "2.3.3 FREE LIVE · MOTION DEFERRED",
+    headlineZh: "你定規則，SCBKR 檢查 AI 回答。", headlineEn: "Your rules for AI replies.",
+    introZh: "Windows 免費版依你簽名的規則檢查回答。商業合作可依團隊需求設計審核流程，從草稿一路管到實際操作。", introEn: "The free Windows app checks replies against rules you sign. For teams, we can design approval steps that extend from drafts to actions in your own tools.",
+    formula: "SIGNED RULE → MATCH → REVIEW → REPLAY", sourceRepo: scbkrExampleUrl, storeUrl: scbkrMicrosoftStore.url,
+    steps: [{ key: "R", zh: "設定適用條件", en: "Set conditions" }, { key: "S", zh: "簽名並確認入庫", en: "Sign and confirm" }, { key: "E", zh: "檢查候選回答", en: "Check the draft" }, { key: "K", zh: "回放判定紀錄", en: "Replay the decision" }],
   },
   {
     code: "RG-02", slug: "memory-index", index: "RG-02", name: "SCBKR Memory Index", nameEn: "SCBKR Memory Index", label: "METADATA-ONLY INDEX", status: "ready", statusZh: "索引邊界動畫可播放", statusEn: "INDEX-BOUNDARY FILM READY",
