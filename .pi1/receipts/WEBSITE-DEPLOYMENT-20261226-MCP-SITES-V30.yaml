@@ -1,0 +1,41 @@
+receipt_id: WEBSITE-DEPLOYMENT-20261226-MCP-SITES-V30
+owner: 許文耀／沈耀888π
+status: DEPLOYED_VERIFIED_PUBLIC_DEMO
+authorization: "2026-12-26 12:46:14 Asia/Taipei: 驗收通過直接部署"
+site:
+  project_id: appgprj_6a57846b68f0819186daf7489f59a72f
+  version: 30
+  version_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_a2aa23194bdc8191a104ef916d7be278
+  deployment_id: appgdep_6b2f4bd5a9a08191b533736dc0563fdd
+  deployed_at_utc: "2026-12-26T05:08:50.638726Z"
+  production: https://silentschool.studio
+  provider_source_commit: 5fedd978c9e17a9b314302114b2441df31b48eb5
+  provider_source_tree: 2124cfeb1fe3ce3eb8054d71e47c6bde8eff4cf0
+  rollback_version: 29
+  rollback_source_commit: bcac6b5229d2fb42372a317a04395916531cf928
+github:
+  repository: HIJO790401/shen-yao-portal
+  code_release_commit: 6dd5f5696aedc020951ec6ca3e08669fed92030e
+  code_release_tree: d9da619fdc6204c9198ee31730848745bb6df3bb
+  public_build_source_exact_matches: 214
+  receipt_only_followup: true
+recovery:
+  owner_private_archive: "沈耀官網 / 2026-12-26 v30 正式部署與來源恢復索引"
+  source_snapshot_sha256: dc74bc6c8427594174fd0f23e20157819814d7bee2ad7fc662f9d99dc49e098d
+  source_snapshot_tracked_files: 401
+  deployment_upload_tar_sha256: ee2565ba3ee0527ce654537d988dffa1078d54102a9e26ccdbbc478ec3f8c308
+  provider_archive_content_hash: "sha256:00863155c864f0d88839e0017c0747ecca07a0fb6bcb346b8524e36c0c29ab42"
+  restore: "Resolve the current Sites version commit first. If a fetch lacks a local revision pointer, verify the downloaded commit object and project manifest before restoring an isolated local reference. Never force-push or overwrite a newer site."
+verification:
+  typecheck: PASS
+  lint: PASS
+  build: PASS
+  tests: 82_OF_82_PASS
+  zh_live_five_cases: PASS
+  en_live_language: PASS
+  original_export_and_animation_navigation: PASS
+  existing_wif_pay_replay: PASS
+  mobile: "390x844 local candidate verified"
+  zh_demo: https://silentschool.studio/zh/demo/mcp-operation-authorization
+  en_demo: https://silentschool.studio/en/demo/mcp-operation-authorization
+boundary: "Browser-only synthetic state simulation. No public MCP service, real credentials, actual signatures, payment, formal conformance or enterprise deployment. Existing CMS and DNS unchanged."
