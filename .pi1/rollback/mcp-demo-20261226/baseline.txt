@@ -1,0 +1,9 @@
+GitHub main: c9de3821356cdae4af13e72eb14f20f8860bd7a1
+
+Sites version: 29
+Sites source: bcac6b5229d2fb42372a317a04395916531cf928
+Deployment: appgdep_6b2758611dd08191b95496d48697e453
+63eea24033e2659590135e1a1ca5bd87424c2d5b00b9cdb81d6017e2e7884fca  app/products/semantic-firewall-causal-system/page.tsx
+61eaea91a0967b3f604301e511975f47c238d8b6ade1c3dd1916c0c03db166fe  app/[locale]/demo/authorization-replay/page.tsx
+d292f9e03810ec6ece8d481c65cdce8cd89a8d4949dbcf0c48f2ce286cb00cf0  app/demo/[slug]/page.tsx
+41f973c39137ec430dc23fb9f54da91b17da2ecc05f270eaee823d8b204966b8  app/sitemap.ts

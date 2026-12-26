@@ -139,6 +139,7 @@ export function SemanticFirewallCausalSystemContent({ locale }: { locale: "zh" |
             <div className={styles.actions}>
               <a href={publicWalkthrough}><Lang zh="試用六種匯出情境" en="Try six export scenarios" /></a>
               <LocalizedLink href="/demo/semantic-firewall-causal-system"><Lang zh="看運作動畫" en="Watch the walkthrough" /></LocalizedLink>
+              <LocalizedLink href="/demo/mcp-operation-authorization"><Lang zh="MCP 操作級授權合成演示" en="MCP operation authorization simulation" /></LocalizedLink>
               <a href={contactMailto}><Lang zh="聯絡許文耀談合作" en="Contact Wen-Yao Hsu" /></a>
             </div>
           </div>

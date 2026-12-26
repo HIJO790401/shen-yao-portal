@@ -56,6 +56,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   add(routeSpec("/products/deterministic-function-contract", functionContractUpdated, "monthly", 0.92));
   add(routeSpec("/products/semantic-firewall-causal-system", causalSecurityUpdated, "weekly", 0.92));
+  add(routeSpec("/demo/mcp-operation-authorization", "2026-12-26", "monthly", 0.84));
   add(routeSpec("/books", booksUpdated, "weekly", 0.9));
   add(routeSpec("/books/stillness-is-a-language", booksUpdated, "monthly", 0.88));
   add(routeSpec("/books/stillness-is-a-language/preview", booksUpdated, "monthly", 0.78));

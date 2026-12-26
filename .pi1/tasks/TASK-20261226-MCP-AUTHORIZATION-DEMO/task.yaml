@@ -1,0 +1,16 @@
+task_id: TASK-20261226-MCP-AUTHORIZATION-DEMO
+owner: 許文耀／沈耀888π
+owner_authorization: 2026-12-26 12:46 Asia/Taipei; verify and deploy directly
+baseline: c9de3821356cdae4af13e72eb14f20f8860bd7a1
+scope: additive bilingual MCP operation authorization simulation and product entry
+preserve: existing SF-07 product and film, export scenarios, SF-07 x WIF-Pay, IEEE reproduction repository, CMS, API, D1/R2, hosting and audience
+public_boundary: fixed synthetic browser state only; no network authorization, credentials, private sources, real effects or official conformance claim
+evidence_boundary: local v0.4 supplied test report separate from website simulation; static hash, ledger and source review only
+acceptance:
+  - independent Chinese and English routes and product entry
+  - five synthetic outcomes calculated from selections and session state; refusal leaves no effect
+  - one fixed read-only synthetic result, repeat remains blocked, reset explicitly starts new simulation
+  - visible reason, response status and simulated event identity, no real HTTP or signature claim
+  - desktop/mobile, original page preservation, typecheck/lint/build/tests and live readback
+  - no private source, tokens, secrets, payment or external side effects
+state: IN_PROGRESS

@@ -1,0 +1,23 @@
+receipt_id: WEBSITE_RECEIPT-20261226-MCP-AUTHORIZATION-DEMO
+owner: 許文耀／沈耀888π
+state: READY_FOR_PUBLICATION
+source_baseline: c9de3821356cdae4af13e72eb14f20f8860bd7a1
+validation:
+  typecheck: PASS
+  lint: PASS
+  production_build: PASS
+  tests: 82_OF_82_PASS
+  original_prior_evidence: restored in isolated local test environment from two identical archived originals; not included in publication
+  browser:
+    zh_five_synthetic_decisions: PASS
+    reset: PASS
+    en_language_switch_and_missing_grant: PASS
+    desktop_and_390x844_no_horizontal_overflow: PASS
+    previous_export_and_animation_entries: PASS
+    existing_wif_pay_authorization_replay: PASS
+    shared_layout_reduced_motion_hydration_warning: observed in existing shared layout; no new demo functionality blocked
+    screenshot: capture timed out; actual rendered DOM, viewport dimensions and interactive controls verified
+  deployment: PENDING
+public_scope: browser-only simulation; no public MCP server, real credential, signature, payment or actual effect
+local_test_evidence: supplied v0.4 report, 14 file hashes and six ledger records statically verified; original security tests not independently rerun
+preserved: prior SF-07 pages, WIF-Pay replay, external export scenario site, private core, IEEE reproduction package and CMS boundaries
