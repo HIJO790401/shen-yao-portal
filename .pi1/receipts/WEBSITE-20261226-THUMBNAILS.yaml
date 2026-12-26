@@ -1,0 +1,27 @@
+task: TASK-20261226-THUMBNAILS
+status: PRODUCTION_DEPLOYED
+production: https://silentschool.studio
+version: 34
+version_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_fedb290a7030819193c7dabaa32c2cd4
+deployment_id: appgdep_6b2fd244fa448191babb074939b7f97e
+updated_at_utc: "2026-12-26T14:42:37.359629+00:00"
+sites_source_commit: 896b2c6918ff54281214dacf1d03518c987db2ec
+upload_sha256: 1603286f17fabbcdbbebd8ed57f6e82509bda742f53c204c5e0a27ebb07d6639
+provider_archive: "sha256:15141eadb769e25668758dc839eca98625111a928db8370ad2177d8e115f3c56"
+rollback_version: 33
+rollback_details: .pi1/rollback/site-images-v33/baseline.yaml
+verification: .pi1/tasks/TASK-20261226-THUMBNAILS/evidence/local.yaml
+live_readback:
+  unauthenticated_pages: Product catalogs in zh and en, SCBKR and Studio returned HTTP 200 with frame protection
+  medium: Both cached and current routes, JPEG, WebP, AVIF and PNG sources. All 12 sample responses matched packaged files by SHA256, including larger-than-original and alternate quality.
+  live_image_receipt_sha256: 02F17C859A2F1C8A3EC81C05D23214391772D1ADB42CA840A92E538CD3107F21
+  cache: A previously loaded 1500px logo remained in one browser cache. Reload of the same 128px URL confirmed 128x128. Fresh HTTP requests returned 1716 bytes on both routes.
+  signed_out: Studio requires ChatGPT sign-in
+  product: Mobile and desktop product cards, language switch, Microsoft Store and synthetic API example links checked
+  animations: 15/15 pause and restart controls passed
+  mcp: Five expected results and reset passed
+  sf07_wif_pay: Embedded 5/5, no external submission
+  home: Intro entry verified
+  console_errors_during_demo_checks: 0
+unchanged: Original assets, content, demo code, existing website audience and domain, production database, storage, Microsoft Store
+owner_visual_signoff: pending

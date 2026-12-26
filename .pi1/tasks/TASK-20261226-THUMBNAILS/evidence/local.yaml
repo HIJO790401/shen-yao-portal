@@ -1,0 +1,38 @@
+task: TASK-20261226-THUMBNAILS
+baseline_sites: 33
+baseline_github: d8d0c57b4df179a88e9866ee5f376939ade034fc
+environment: Windows x64, Node 24.18.0, npm 11.16.0
+dependencies:
+  changed: Wrangler 4.177.0, scoped Vite plugin resolution, tsx 4.22.1 for the deprecated Drizzle loader, direct build dependency on sharp 0.35.5
+  scope_note: The obsolete loader name remains as the npm alias key. Its resolved package is tsx. Reassess both scoped overrides on upstream upgrades.
+  npm_ci: PASS in both checkouts, no deprecation warnings or pending script review
+  deprecated_lock_records_before: 3
+  deprecated_lock_records_after: 0
+  npm_ls_all: PASS
+  audit_all: 0
+  audit_omit_dev: 0
+  lock_sha256_windows: 785004D01C18D3EAD387BCA81EE585DB0528EF1CF5EB0EF4AE5DDEDB67702BB9
+  database: Isolated schema generation and check passed. No changes to current schema. A synthetic table produced a migration and SQLite integrity_check passed in memory.
+local:
+  production_build: PASS
+  typecheck: PASS
+  lint: PASS
+  node_tests: 88/88 in both checkouts
+  http: 210/210 expected responses including signed-out API rejections
+  strict_comparison: Three HTML differences attributable to an additional preload link on each. No changes to titles, text, headings, visible controls, destinations, images or static file contents in the comparison.
+  pages_compared: 130
+  visible_controls: 4444
+  browser: Checked desktop and mobile layout, product navigation, back, Store and example destinations. All 15 film controls paused and restarted. MCP showed five expected outcomes and reset. Embedded SF-07 and WIF-Pay reported 5/5.
+  images:
+    originals_verified: 54
+    smaller_variants: 600
+    bytes: 20255948
+    responses: 1204/1204 without an Images binding
+    verification: Matched each route response to the packaged derivative, decoded dimensions and checked aspect ratio. Included alternate quality and no-enlargement cases.
+    limitation: Prebuilt widths use fixed encoder settings when native transforms are unavailable. Direct media URLs and curated pages retain the original assets. PNG thumbnails use WebP.
+    sample: Logo 1500x1500 and 58908 bytes at origin. Thumbnail 128x128 and 1716 bytes on both routes.
+  receipt_sha256:
+    routes: 0C016523B2E8F2196F312384F1065BD0A1DD268C60B9C65002BFDC844E198586
+    comparison: ECECC5F23EA2A1CE67413018467F4924B726DCB09AFF9F213C0708370F054AFB
+    images: 10E56840552AFE5844ACD6C3FDCBE7606501CA17ECA62AB4009B7C4C798E4BC9
+  exclusions: No authenticated edits, database writes, changes to object storage, external submissions or purchases.

@@ -1,0 +1,11 @@
+task_id: TASK-20261226-THUMBNAILS
+owner: 許文耀／沈耀888π
+authorization: Resolve three transitive npm deprecations, fix production thumbnails and publish after successful testing.
+baseline: d8d0c57b4df179a88e9866ee5f376939ade034fc
+acceptance:
+  - Clean npm installation with no deprecated packages or audit findings
+  - Test schema generation in isolation without touching the live database or migration history
+  - Validated thumbnail dimensions on both supported URLs without an Images binding
+  - Keep curated media, site copy, CMS gates and all 17 demos intact
+  - Build, types, lint, tests, HTTP diff, browser controls, mobile and live signed-out checks
+  - Retain existing audience, domain, deployments and storage

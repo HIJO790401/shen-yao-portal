@@ -1,0 +1,6 @@
+github_main: d8d0c57b4df179a88e9866ee5f376939ade034fc
+sites_version: 33
+sites_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_8e0e69599e848191b372042923d9dc67
+sites_source: fc6f083b98ec62bdeb9a81fe4fb8c6d22dc6f980
+restore: Redeploy retained version 33 and revert the matching GitHub change by new commit if needed. This restores the previous original-size image fallback and npm warnings.
+data_migration: none
