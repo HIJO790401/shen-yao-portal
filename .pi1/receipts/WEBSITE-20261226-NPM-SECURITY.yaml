@@ -1,0 +1,27 @@
+task: TASK-20261226-NPM-SECURITY
+status: PRODUCTION_DEPLOYED
+production: https://silentschool.studio
+scope: npm security fixes and website compatibility
+version: 33
+version_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_8e0e69599e848191b372042923d9dc67
+deployment_id: appgdep_6b2fcb6bdb2c8191bff6b9e1cb3b33a1
+updated_at_utc: "2026-12-26T14:13:15.265586+00:00"
+sites_source_commit: fc6f083b98ec62bdeb9a81fe4fb8c6d22dc6f980
+upload_sha256: C6E81164243F6367E7816A72492AD58126E940BC253A63C827BFD4929C547502
+provider_archive: "sha256:3b024d8ea3fb0a47d4a0529dce59100af4dacf9dfc057cd062775997f0c314c0"
+rollback_version: 32
+rollback_details: .pi1/rollback/npm-20261226-v32/baseline.yaml
+verification: .pi1/tasks/TASK-20261226-NPM-SECURITY/evidence/local.yaml
+live_readback:
+  signed_out_http: HTTP 200 for /zh/products, /zh/demo/scbkr, /studio and /robots.txt. New document scroll marker present on all three HTML pages.
+  homepage: Both languages and sample news article returned expected headings
+  catalog: Same 15 film links as v32
+  navigation: Desktop and mobile product navigation opens at the top. Mobile back restored scroll position.
+  scbkr: Both languages, Microsoft Store link and synthetic example link retained
+  mcp: Five synthetic states and reset passed, matching v32
+  sf07_wif_pay: Embedded suite passed all five cases without external submission
+  films: All 15 paused and restarted. Two early clicks did not show a paused state on the initial scan. Semantic Life Bridge and Shen Universe each passed two rechecks, including one after the page load event.
+  studio: ChatGPT sign-in required
+  browser_console_errors_observed: 0
+preserved: Public audience, domain, database, object storage, Demo source, product copy, Store listing and contacts
+owner_visual_signoff: pending

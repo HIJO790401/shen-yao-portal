@@ -35,5 +35,5 @@ const structuredData = {
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const requestHeaders = await headers();
   const documentLanguage = requestHeaders.get("x-serene-document-language") === "en" ? "en" : "zh-Hant";
-  return <html lang={documentLanguage} suppressHydrationWarning><body className={`${sans.variable} ${tc.variable} ${serif.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><MotionExperience />{children}</body></html>;
+  return <html lang={documentLanguage} data-scroll-behavior="smooth" suppressHydrationWarning><body className={`${sans.variable} ${tc.variable} ${serif.variable}`}><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} /><MotionExperience />{children}</body></html>;
 }

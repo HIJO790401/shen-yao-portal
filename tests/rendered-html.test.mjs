@@ -711,7 +711,7 @@ test("keeps Chinese and English search copy distinct without changing site struc
   assert.match(home, /AI safety and AI governance/);
   assert.match(localizedHome, /AI Safety & Governance/);
   assert.match(localizedHome, /AI 安全與治理/);
-  assert.match(localizedHome, /title: \{ absolute: title \}/);
+  assert.match(localizedHome, /title: \{ absolute: title, template: "%s｜沉靜流派工作室" \}/);
   assert.match(products, /AI 安全與治理產品/);
   for (const page of [localizedProducts, localizedWorks, localizedNews, localizedAbout]) {
     assert.match(page, /title: isEnglish \? \{ absolute:/);

@@ -1,0 +1,36 @@
+{
+  "source": "https://www.youtube.com/watch?v=xROrsIHToIY",
+  "fetched_utc": "2026-10-26T06:28:00Z",
+  "http": 200,
+  "sha256": "ef5c533c854038f28ec7dc18e9c2eaa2f81b89dc0d805844f17e91d077398c1b",
+  "metadata": [
+    {
+      "property": "og:url",
+      "content": "https://www.youtube.com/watch?v=xROrsIHToIY"
+    },
+    {
+      "property": "og:title",
+      "content": "《實相上線 / Reality Goes Live》"
+    },
+    {
+      "itemprop": "name",
+      "content": "《實相上線 / Reality Goes Live》"
+    },
+    {
+      "itemprop": "duration",
+      "content": "PT4M9S"
+    },
+    {
+      "itemprop": "name",
+      "content": "語意防火牆創辦人許文耀"
+    },
+    {
+      "itemprop": "datePublished",
+      "content": "2026-04-08T01:31:07-07:00"
+    },
+    {
+      "itemprop": "uploadDate",
+      "content": "2026-04-08T01:31:07-07:00"
+    }
+  ]
+}

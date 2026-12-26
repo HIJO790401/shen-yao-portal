@@ -1,0 +1,13 @@
+task_id: TASK-20261226-NPM-SECURITY
+owner: 許文耀／沈耀888π
+authorization: Repair npm audit warnings and publish to existing production after verifying feature and demo parity.
+baseline: 1b64e5b9e21640ad5749a8624f4b48f24a698982
+scope: Dependency, lockfile and install policy updates with image routing, page metadata and navigation compatibility checks
+acceptance:
+  - Audit production and complete dependency trees, no severity filters or ignored reports
+  - Clean installation, dependency consistency, typecheck, lint, build, existing tests
+  - Compare both locales and demo outcomes with baseline on the local Worker
+  - Desktop and mobile browser checks, including controls and SCBKR deferred film state
+  - Preserve site content, CMS authorization, media, bindings, audience, domain and DNS
+  - Verify deployed public site and scoped source
+cost: No new paid services

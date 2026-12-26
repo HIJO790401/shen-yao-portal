@@ -1,0 +1,7 @@
+repository: HIJO790401/shen-yao-portal
+github_main: 1b64e5b9e21640ad5749a8624f4b48f24a698982
+sites_version: 32
+sites_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_86ee322188e08191b06f013d97f0beb2
+sites_commit: ad4d8ee8d17845683ebb468b53f74dea9d19045c
+restore: If necessary, use the retained deployment of version 32. Revert the dependency commit through a new commit and validate the original site. Account for the prior dependency findings before reverting.
+database_migration: none

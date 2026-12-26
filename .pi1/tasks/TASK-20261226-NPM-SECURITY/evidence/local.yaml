@@ -1,0 +1,53 @@
+task: TASK-20261226-NPM-SECURITY
+date_local: "2026-12-26"
+baseline_sites_version: 32
+baseline_github: 1b64e5b9e21640ad5749a8624f4b48f24a698982
+environment:
+  os: Windows x64
+  node: 24.18.0
+  npm: 11.16.0
+  node_floor: "22.19.0"
+  lockfile_sha256_windows: 2464E26F937FA7118DA9EE18D0942F5124AB0A6C578F47B71F2F21E657901E45
+audit:
+  full_before: {moderate: 14, high: 5, critical: 3, total: 22}
+  omit_dev_before: {moderate: 1, total: 1}
+  full_after: 0
+  omit_dev_after: 0
+  flags: No audit-level filter, no --force, no ignored advisories
+  notes: Package audit counts include transitive dependencies and do not measure production exploitability.
+  registry: All 125 changed or new package entries have integrity metadata and registry.npmjs.org URLs.
+  install_policy: Denied esbuild, unrs-resolver and workerd scripts. No unreviewed install scripts in the Windows install.
+  deprecations: ["@esbuild-kit/core-utils", "@esbuild-kit/esm-loader", node-domexception]
+local:
+  clean_install: PASS
+  npm_ls_all: PASS
+  typecheck: PASS
+  lint: PASS
+  production_build: PASS
+  tests: 84/84
+  independent_run: 84/84 in the GitHub tree after restoring the missing public YouTube metadata fixture byte for byte from the Sites source.
+  historical_fixture_sha256: 9586013F204FD423F352D337CDD4585DA633BE00BFFE8C85363F3D5469192542
+  scope: Local Worker with ASSETS and IMAGES bindings. No CMS edits or production database writes.
+  image_endpoints: Both /_vinext/image and /_next/image returned HTTP 200 image/jpeg.
+  first_pass_findings: Restored the studio suffix for 47 titles, preserved initial head metadata and corrected the scroll position on product navigation.
+  baseline_receipt_sha256: 4A1270591ED03BECAF1D6C497AC9FA15E010BC0CD3D6F3D4ABE79E72638F0ECC
+  candidate_receipt_sha256: 4BDE919473B45C60D0271E3AE926E316578083F62FC6F57C828AAA14753DEDF3
+  semantic_receipt_sha256: 4535069D498953EA30CC280BBA78CC167162508DA2306F4E3F5F6757EBE6F8B6
+  http: 210/210 expected responses including two signed-out API rejections
+  html: 130/130 visible page texts, ordered headings and titles matched
+  controls: 4444 visible controls with matching labels, order and attributes
+  raw_differences: 131 routes marked for review in the strict response comparison. Includes framework assets, relative favicon URLs and robots line order.
+  anchors: 17 trailing slashes before fragments removed by the framework. Six distinct targets verified.
+  images: 43 srcset entries absent on 35 pages with the same img src. All 15 affected files load. Sample article cover decoded at desktop and mobile sizes. Responsive bandwidth parity unmeasured.
+  repeated_reads: 7 pages with a different preload count. Visible controls and metadata unchanged.
+  browser:
+    viewport: [1280x720, 390x844]
+    animation: All 15 film players paused and restarted
+    mcp: [INVALID_TOKEN, INSUFFICIENT_SCOPE, OWNER_REVIEW, COMMITTED, VOID]
+    mcp_reset: PASS
+    sf07_wif_pay_embedded: 5/5
+    product_navigation: Product card at depth opens SCBKR at top on both sizes. Back restores position. Intro and in-page contact anchor verified.
+    deferred_scbkr_animation: preserved
+    public_links: Existing Microsoft Store product and synthetic API example retained
+    screenshots: Desktop landing video and mobile article and product page inspected
+  limitations: No authenticated CMS writes, purchase or external submission. No claim of identical network cost or security against unknown vulnerabilities.
