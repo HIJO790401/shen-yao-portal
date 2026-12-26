@@ -1,0 +1,15 @@
+task: TASK-20261226-STUDIO-MAINTENANCE
+status: SOURCE_COMPLETE_NOT_LIVE
+saved_version: 35
+sites_source_commit: a92264d75a6972a227c109d59a24a5007b67f237
+archive_file_count: 1332
+upload_sha256: 9182a85abf9c1b138ec7784a02f9b37ea6fe82e222a6adb3455dc671da09bcdc
+provider_archive: "sha256:37206f159f73c7bcaf3c68dbf3a5a913680225252f308b47386b1a23e28ec344"
+production_at_save: https://silentschool.studio
+last_successful_version: 34
+rollback_details: .pi1/rollback/studio-v34/baseline.yaml
+verification: .pi1/tasks/TASK-20261226-STUDIO-MAINTENANCE/evidence/local.yaml
+checks: Scoped source and deployment text assets checked for credential and private path patterns. No public client source maps.
+outstanding: Authenticated site-owner verification, live deployment and post-deploy readback
+scope: No change to audience, DNS, database schema, authentication, real content, Demo logic or Store
+owner_signoff: pending

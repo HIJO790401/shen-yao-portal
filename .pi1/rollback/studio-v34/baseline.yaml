@@ -1,0 +1,5 @@
+github_main: bfc24a21f4ba75e2d90339d33a1eee1b23a02a80
+sites_version: 34
+sites_source: 896b2c6918ff54281214dacf1d03518c987db2ec
+restore: Redeploy version 34 and revert the corresponding changes in a new source commit. Disable only this task's schedule if reverting.
+database_migrations: none

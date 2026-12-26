@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CardImage } from "../components/CardImage";
 import { Lang, LocalizedLink } from "../components/LanguageControl";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -255,7 +256,7 @@ export default async function NewsPage({ params }: { params?: Promise<{ locale?:
         <div className={styles.axisGrid}>
           {newsroomAxes.map((axis) => <details className={styles.axisCard} key={axis.slug}>
             <summary>
-              <div className={styles.axisPortrait}><Image src={axis.image} alt={`${axis.nameZh} / ${axis.nameEn}`} fill unoptimized sizes="(max-width: 720px) 46vw, (max-width: 1100px) 30vw, 22vw" /></div>
+              <div className={styles.axisPortrait}><CardImage src={axis.image} alt={`${axis.nameZh} / ${axis.nameEn}`} fill unoptimized sizes="auto, (max-width: 760px) 90vw, 104px" /></div>
               <span>{axis.code}</span>
               <h3>{axis.nameZh}<small>{axis.nameEn}</small></h3>
               <p><Lang zh={axis.roleZh} en={axis.roleEn} /></p>

@@ -1,0 +1,12 @@
+task_id: TASK-20261226-STUDIO-MAINTENANCE
+owner: 許文耀／沈耀888π
+authorization: Test the owner CMS first. Implement automated maintenance, optimize image delivery and address build compatibility. Publish after verifying behavior.
+baseline: bfc24a21f4ba75e2d90339d33a1eee1b23a02a80
+acceptance:
+  - Exercise the owner entry and the draft, upload, update, publication and cleanup lifecycle only on disposable data
+  - Preserve existing content, CMS authorization and public access boundaries
+  - Schedule dependency audits, broken link checks and demo regressions without auto-fixes or deployments
+  - Improve responsive image delivery without altering originals
+  - Resolve build compatibility issues without suppressing diagnostic output
+  - Validate build, typecheck, lint, tests, mobile, desktop, bilingual pages and all demos
+  - No new paid services, DNS, audience or schema changes

@@ -1,0 +1,57 @@
+task: TASK-20261226-STUDIO-MAINTENANCE
+tested_local_dates_taipei: [2026-12-26, 2026-12-27]
+baseline_sites: 34
+baseline_github: bfc24a21f4ba75e2d90339d33a1eee1b23a02a80
+environment: Windows x64, Node 24.18.0
+cms:
+  defect_reproduced: Both new-item forms sent id 0 and the API rejected the payload with HTTP 400
+  remedy: Omit only the unsaved id in each editor. Retain server validation and positive ids for updates.
+  automated: Real event callbacks, validation, API handlers and queries with isolated identity, in-memory SQLite and mock object storage for both editors
+  browser: Local test harness with both React editors, no production credentials or data. Created one article and one museum entry. Refreshed, selected the two drafts, uploaded a public logo twice and saved both. Published, edited, withdrew and deleted both test records.
+  observed_counts:
+    drafts: {articles: 1, entries: 1, published: 0, files: 0}
+    published: {articles: 1, entries: 1, published: 2, files: 2}
+    withdrawn: {articles: 1, entries: 1, published: 0, files: 2}
+    after_first_delete: {articles: 0, entries: 1, published: 0, files: 1}
+    final: {articles: 0, entries: 0, published: 0, files: 0}
+  signed_out: Editor blocked on desktop and mobile. Local anonymous API read checks passed. Formal site redirected to ChatGPT sign-in.
+  excluded: Actual owner identity, production D1 writes and R2 lifecycle need a signed-in site session.
+maintenance:
+  command: npm run maintenance
+  local_command: npm run maintenance -- --local
+  live_v34: {audit_full: 0, audit_production: 0, tests: 12, sitemap: 86, targets: 143, anchors: 62, demo_language_routes: 34, external_targets_excluded: 77}
+  local_candidate: {audit_full: 0, audit_production: 0, tests: 12, sitemap: 86, targets: 143, anchors: 62, demo_language_routes: 34, external_targets_excluded: 77}
+  scope: Public same-origin HTML and linked local assets. PDF viewer options do not refer to HTML ids. External URLs, auth and API actions are excluded.
+  schedule: Local Codex device every Monday 09:00 Asia/Taipei. Verified ACTIVE. Separate browser checks in task instructions. No auto-fix or publication.
+build:
+  npm_ci: PASS
+  npm_ls_all: PASS
+  typecheck: PASS
+  lint: PASS
+  sites_build: PASS
+  node_tests: 98 passed, none skipped
+  config_loader: Vite native loader with explicit JSON import attributes and TypeScript extension
+  source_maps: MagicString maps only for two recognized plugin-rsc 0.5.41 transforms. Exact code equality required. No warning filter.
+  source_map_warnings: 0
+  client_maps: 0
+  server_maps: 178 JSON documents, 170 with mappings and eight empty CSS or client proxies
+  remaining_advisories: Two shared dynamic imports in vinext, plugin timing and route classification notices
+regression:
+  worker: Local production build without native image transformations
+  routes: 210 GET checks, 0 HTTP issues
+  visible_controls: 4444 unchanged
+  page_titles: 130 unchanged
+  changes: 30 raw differences. Nine paths added responsive picture sources on home, works and news. Other differences involved preload counts. Original image targets, visible text, headings, links and demo code retained.
+  reread: 17 fluctuating preload counts. Control order, labels, destinations and metadata remained unchanged.
+  images: 54 originals and 600 derivatives. 1204 successful image service checks covering both routes, alternate quality, aspect ratio, transparency, dimensions and no upscaling.
+  desktop_mobile: Browsed home, contact fields without sending mail, works, newsroom, museum detail, signed-out studio and SCBKR. Verified language switching and no horizontal overflow on inspected pages.
+  browser_cards: Home, works and news selected local derivatives on mobile. Opened a portrait, verified the larger container and preserved image. Desktop news loaded 14 of 14 portraits.
+  browser_demos: 15 of 15 film players paused, resumed and replayed. Five synthetic MCP results with distinct receipts and reset. Embedded authorization replay 5 of 5 with zero external submissions.
+local_evidence_sha256:
+  v35b-test.log: e228c07327d606935d327824bff4b20aa889ca39cdb9a419c5be62ab837fc07e
+  routes-v35.json: c1ecf349c47e8ad1bb227a6b0b59e36bf43850f1691b69d9482a8d4e593d2885
+  semantic-review-v35.json: 9072c9f749f36dfc92d0360ce532467d61a97f1aace7af2256d312f39aa767e5
+  images-local35.json: 10e56840552afe5844acd6c3fdcbe7606501ca17eca62ab4009b7c4c798e4bc9
+  v35b-live-maint.log: 24e7f68fcb5346c5b2b6bea500492532832cd2b8e8a6b66a65fac2f5b01071a2
+  v35b-local-maint.log: 2e2449a91ad1b20464f85b9a9916f6a550c57a11c1c1665557d06b1a2235bf5c
+  cms-ui35.log: 14f2ab7a2c6b0f7e6e56e27402cf0a560246161992ebc1551f92293d19023479

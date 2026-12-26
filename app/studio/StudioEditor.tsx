@@ -39,7 +39,7 @@ export function StudioEditor({ initialPosts, canSave, ownerEmail }: { initialPos
       const res = await fetch("/api/studio/posts", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, id: form.id === 0 ? undefined : form.id }),
       });
       const data = await readApiJson<{ error?: string; id?: number; slug?: string }>(res);
       if (!res.ok || !data.id || !data.slug) {

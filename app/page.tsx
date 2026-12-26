@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { CardImage } from "./components/CardImage";
 import { FunctionContractEvidence } from "./components/FunctionContractEvidence";
 import {
   Boxes,
@@ -195,7 +195,7 @@ export default function Home() {
               {featuredWorks.map((work) => (
                 <LocalizedLink href={work.href} key={work.titleEn}>
                   <span className={styles.workImage}>
-                    <Image src={work.image} alt="" fill unoptimized sizes="(max-width: 760px) 44vw, 18vw" />
+                    <CardImage src={work.image} alt="" fill unoptimized sizes="(max-width: 760px) 44vw, 18vw" />
                   </span>
                   <h3><Lang zh={work.titleZh} en={work.titleEn} /></h3>
                   <p><Lang zh={work.labelZh} en={work.labelEn} /></p>
@@ -208,8 +208,8 @@ export default function Home() {
         <section className={styles.literatureBand} aria-labelledby="latest-book-title" data-serene-reveal="rise">
           <div className={styles.literatureCover}>
             <Lang
-              zh={<Image src="/media/books/stillness-is-a-language/cover-zh.jpg" alt="《沉靜是一種語言》繁中版封面" fill unoptimized sizes="(max-width: 760px) 58vw, 19vw" />}
-              en={<Image src="/media/books/stillness-is-a-language/cover-en.jpg" alt="Stillness Is a Language English cover" fill unoptimized sizes="(max-width: 760px) 58vw, 19vw" />}
+              zh={<CardImage src="/media/books/stillness-is-a-language/cover-zh.jpg" alt="《沉靜是一種語言》繁中版封面" fill unoptimized sizes="(max-width: 760px) 58vw, 19vw" />}
+              en={<CardImage src="/media/books/stillness-is-a-language/cover-en.jpg" alt="Stillness Is a Language English cover" fill unoptimized sizes="(max-width: 760px) 58vw, 19vw" />}
             />
           </div>
           <div className={styles.literatureBandCopy}>
@@ -267,7 +267,7 @@ export default function Home() {
                 {acceptanceDocuments.map((document) => (
                   <LocalizedLink className={styles.recordDocumentLink} key={document.href} href={document.href}>
                     <figure className={styles.recordDocumentPreview}>
-                      <Image src={document.image} alt="" fill unoptimized sizes="(max-width: 760px) 86vw, 28vw" />
+                      <CardImage src={document.image} alt="" fill unoptimized sizes="(max-width: 760px) 86vw, 28vw" />
                     </figure>
                     <Lang zh={document.zh} en={document.en} />
                   </LocalizedLink>

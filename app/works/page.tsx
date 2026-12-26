@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CardImage } from "../components/CardImage";
 import { Lang, LocalizedLink } from "../components/LanguageControl";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -170,7 +171,7 @@ export default function WorksPage() {
         {newMusicWorks.map((work) => (
           <article className={styles.mediaFeature} key={work.id}>
             <a href={`https://www.youtube.com/watch?v=${work.id}`} target="_blank" rel="noreferrer" aria-label={`${work.titleZh} / ${work.titleEn}`}>
-              <Image src={work.image} alt={`${work.titleZh} / ${work.titleEn}`} width={work.id === "snvm6uBDuCQ" ? 720 : 1280} height={work.id === "snvm6uBDuCQ" ? 1280 : 720} unoptimized sizes="(max-width: 760px) 100vw, 50vw" style={{ width: "100%", height: "auto", display: "block" }} />
+              <CardImage src={work.image} alt={`${work.titleZh} / ${work.titleEn}`} width={work.id === "snvm6uBDuCQ" ? 720 : 1280} height={work.id === "snvm6uBDuCQ" ? 1280 : 720} unoptimized sizes="(max-width: 760px) 100vw, 50vw" style={{ width: "100%", height: "auto", display: "block" }} />
             </a>
             <div className={styles.mediaFeatureCopy}>
               <small>YOUTUBE · ORIGINAL WORK · AI-ASSISTED</small>
@@ -212,8 +213,8 @@ export default function WorksPage() {
         <LocalizedLink className={`${styles.literatureCard} ${styles.stillnessWork}`} href="/books/stillness-is-a-language">
           <div className={styles.literatureVisual}>
             <Lang
-              zh={<Image src="/media/books/stillness-is-a-language/cover-zh.jpg" alt="《沉靜是一種語言》繁中版封面" fill unoptimized sizes="(max-width: 760px) 66vw, 22vw" />}
-              en={<Image src="/media/books/stillness-is-a-language/cover-en.jpg" alt="Stillness Is a Language English cover" fill unoptimized sizes="(max-width: 760px) 66vw, 22vw" />}
+              zh={<CardImage src="/media/books/stillness-is-a-language/cover-zh.jpg" alt="《沉靜是一種語言》繁中版封面" fill unoptimized sizes="(max-width: 760px) 66vw, 22vw" />}
+              en={<CardImage src="/media/books/stillness-is-a-language/cover-en.jpg" alt="Stillness Is a Language English cover" fill unoptimized sizes="(max-width: 760px) 66vw, 22vw" />}
             />
           </div>
           <div className={styles.literatureCopy}><small>2025 ORIGINAL · 2026 REVISED EDITION</small><h3><Lang zh="沉靜是一種語言" en="STILLNESS IS A LANGUAGE" /></h3><p><Lang zh="從尚未命名的語言，到把責任落地的起點。繁中第一部 17 頁與英文同內容邊界試讀，分開呈現。" en="From a language that had not yet been named to the beginning of responsibility made concrete. Part One is presented separately in Traditional Chinese and English." /></p><span><Lang zh="進入書籍頁" en="ENTER THE BOOK" /> ↗</span></div>

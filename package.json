@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "vinext dev",
-    "build": "vinext build && node build/thumbnails.mjs",
+    "build": "vite build --configLoader native && node build/thumbnails.mjs",
     "start": "vinext start",
     "test": "npm run build && node --test tests/*.test.mjs",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "maintenance": "node scripts/maintenance.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
@@ -35,6 +36,7 @@
     "drizzle-kit": "0.31.10",
     "eslint": "9.39.5",
     "eslint-config-next": "16.3.6",
+    "magic-string": "0.30.21",
     "react-server-dom-webpack": "19.3.1",
     "sharp": "0.35.5",
     "tailwindcss": "4.2.1",

@@ -30,7 +30,11 @@ export function MuseumEditor({ initialEntries, canSave, ownerEmail }: { initialE
     setBusy(true);
     setMessage("正在儲存…");
     try{
-      const res=await fetch("/api/studio/museum",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(form)});
+      const res=await fetch("/api/studio/museum",{
+        method:"POST",
+        headers:{"content-type":"application/json"},
+        body:JSON.stringify({ ...form, id: form.id === 0 ? undefined : form.id }),
+      });
       const data=await readApiJson<{error?:string;id?:number;slug?:string}>(res);
       if(!res.ok||!data.id||!data.slug){setMessage(data.error||"儲存失敗");return}
       const refreshed=await refresh();
