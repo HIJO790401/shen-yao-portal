@@ -61,7 +61,7 @@ export default async function ProductFilmPage({ params }: { params: Promise<{ sl
       <div className="formula">{film.formula}</div>
       <div className="actions">
         {film.storeUrl && <a className="button primary" href={film.storeUrl} target="_blank" rel="noreferrer"><Lang zh="從 Microsoft Store 免費取得" en="GET FREE FROM MICROSOFT STORE" /> ↗</a>}
-        {film.sourceRepo && <a className={`button ${film.storeUrl ? "ghost" : "primary"}`} href={film.sourceRepo} target="_blank" rel="noreferrer"><Lang zh="查看公開原始碼證據" en="VIEW PUBLIC SOURCE EVIDENCE"/> ↗</a>}
+        {film.sourceRepo && <a className={`button ${film.storeUrl ? "ghost" : "primary"}`} href={film.sourceRepo} target="_blank" rel="noreferrer">{film.slug === "scbkr" ? <Lang zh="查看合成 API 範例" en="VIEW SYNTHETIC API EXAMPLE" /> : <Lang zh="查看公開原始碼證據" en="VIEW PUBLIC SOURCE EVIDENCE"/>} ↗</a>}
         {film.slug === "semantic-firewall-causal-system" && <LocalizedLink className="button ghost" href="/products/semantic-firewall-causal-system"><Lang zh="查看產品完整說明" en="VIEW FULL PRODUCT PAGE"/></LocalizedLink>}
         <LocalizedLink className="button ghost" href="/products"><Lang zh="返回產品中心" en="BACK TO PRODUCTS"/></LocalizedLink>
       </div>
@@ -79,7 +79,7 @@ export default async function ProductFilmPage({ params }: { params: Promise<{ sl
           <article><span>02 / APPLICABILITY</span><h3><Lang zh="有適用條件，規則才可命中" en="Rules need applicability conditions" /></h3><p><Lang zh="2.3.1 加入由使用者簽名的確定性觸發條件與適用狀態收據；相似檢索只召回候選，未定義觸發條件的舊規則不會自動啟用。" en="Version 2.3.1 adds user-signed deterministic triggers and applicability receipts. Similarity only retrieves candidates; legacy rules without trigger conditions do not activate automatically." /></p></article>
           <article><span>03 / RECHECK & SIGN</span><h3><Lang zh="確認時重查證據，由人簽名" en="Recheck evidence; human signs" /></h3><p><Lang zh="規則修改在確認時重查來源與證據；過期或不可追溯的草稿停止入庫。使用者確認並簽名後，才進入本地四庫與回放。" en="Rule revisions recheck sources and evidence at confirmation; stale or untraceable drafts stop before storage. Only user confirmation and signature allow local four-store compilation and replay." /></p></article>
         </div>
-        <div className={topicStyles.boundary}><h3><Lang zh="公開證據與能力邊界" en="Public evidence and limits" /></h3><p><Lang zh="Microsoft Store 頁面證明應用已公開提供；GitHub 倉庫提供工程來源。這些連結不等於第三方安全認證、法遵保證或任何回答的事實正確性證明。官網的 SCBKR 動畫仍依站主指示暫緩。" en="The Microsoft Store listing shows that the app is publicly available, and the GitHub repository provides engineering source. Neither link proves third-party safety certification, legal compliance or the factual accuracy of any answer. The SCBKR website film remains deferred by the owner." /></p></div>
+        <div className={topicStyles.boundary}><h3><Lang zh="公開證據與能力邊界" en="Public evidence and limits" /></h3><p><Lang zh="Microsoft Store 頁面證明應用已公開提供。GitHub 以虛構的海報校稿情境示範規則比對，不包含桌面應用的原始碼。這些連結不等於第三方安全認證、法遵保證或任何回答的事實正確性證明。官網的 SCBKR 動畫仍依站主指示暫緩。" en="Microsoft Store offers the Windows app. The GitHub example demonstrates rule matching with a fictional poster review. It contains no desktop application source code. Neither link proves third-party safety certification, legal compliance or the factual accuracy of any answer. The SCBKR website film remains deferred by the owner." /></p></div>
       </div>
     </section>}
   </main><SiteFooter/></>;

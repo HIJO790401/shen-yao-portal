@@ -1,0 +1,15 @@
+task: TASK-20261226-SCBKR-LINKS
+status: PRODUCTION_DEPLOYED
+scope: SCBKR link destinations and corresponding labels in both languages
+production: https://silentschool.studio
+version: 31
+version_id: appgprj_6a57846b68f0819186daf7489f59a72f~appgver_a445a5255d5c81919ae1520f87d764d5
+deployment_id: appgdep_6b2f9cbdbdc08191bfb1cba7ba689ba5
+updated_at_utc: "2026-12-26T10:54:01.957739+00:00"
+sites_source_commit: a6b356d1e7cccc2acc7db64c8662bbbad138264d
+upload_sha256: b490414ed8a0892a6a0306c6757d284383d094aa7152bd3d2b2d327a25d86112
+provider_archive: "sha256:9300623231d1b436015ea89c42830b9d7f8b5c155e1dff10eafc640c81628c96"
+rollback_version: 30
+verification: .pi1/tasks/TASK-20261226-SCBKR-LINKS/evidence/local.yaml
+preserved: Store destination, app behavior, demos, CMS, storage, domain and audience
+boundary: The linked GitHub example demonstrates synthetic rule matching only.

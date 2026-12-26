@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Noto_Sans_TC, Noto_Serif_TC, Space_Grotesk } from "next/font/google";
 import { headers } from "next/headers";
 import { MotionExperience } from "./components/MotionExperience";
-import { scbkrMicrosoftStore, siteOrigin, siteUrl } from "./site-config";
+import { scbkrMicrosoftStore, scbkrExampleUrl, siteOrigin, siteUrl } from "./site-config";
 import "./globals.css";
 
 const sans = Space_Grotesk({ variable: "--font-sans", subsets: ["latin"] });
@@ -28,7 +28,7 @@ const structuredData = {
     { "@type": "Person", "@id": siteUrl("/#person"), name: "Wen-Yao Hsu", alternateName: ["沈耀888π", "Shen-Yao 888π", "許文耀"], jobTitle: "Founder, Independent Systems Architect, Cross-media Creator", homeLocation: { "@type": "Place", name: "Taichung, Taiwan" }, email: "mailto:wenyao@silentschool.studio", sameAs: ["https://github.com/HIJO790401", "https://www.youtube.com/@JM-qy7gv", "https://www.tiktok.com/@shenyao888pi", "https://vocus.cc/salon/hijo19900401/room/hijo1990", "https://ai-arts.org/artists/shen-yao-888"] },
     { "@type": "Organization", "@id": siteUrl("/#studio"), name: "SERENE SCHOOL STUDIO", alternateName: ["沉靜流派工作室", "silentschool"], description: "An independent studio by Shen-Yao 888π / Wen-Yao Hsu combining ancient symbols, mathematical formulas, system architecture, animation and music. silentschool.studio and existing silentschool web identifiers refer to this same studio.", email: "mailto:wenyao@silentschool.studio", founder: { "@id": siteUrl("/#person") }, url: siteOrigin },
     { "@type": "WebSite", "@id": siteUrl("/#website"), name: "沉靜流派工作室｜SERENE SCHOOL STUDIO", alternateName: "SERENE SCHOOL STUDIO", url: siteOrigin, inLanguage: ["zh-Hant", "en"], author: { "@id": siteUrl("/#person") } },
-    { "@type": "SoftwareApplication", "@id": siteUrl("/zh/demo/scbkr#software"), name: scbkrMicrosoftStore.title, applicationCategory: "ProductivityApplication", operatingSystem: "Windows", datePublished: scbkrMicrosoftStore.datePublished, url: siteUrl("/zh/demo/scbkr"), downloadUrl: scbkrMicrosoftStore.url, sameAs: [scbkrMicrosoftStore.url, "https://github.com/HIJO790401/scbkr-local-responsibility-model"], author: { "@id": siteUrl("/#person") }, offers: { "@type": "Offer", price: "0", priceCurrency: "TWD", url: scbkrMicrosoftStore.url } },
+    { "@type": "SoftwareApplication", "@id": siteUrl("/zh/demo/scbkr#software"), name: scbkrMicrosoftStore.title, applicationCategory: "ProductivityApplication", operatingSystem: "Windows", datePublished: scbkrMicrosoftStore.datePublished, url: siteUrl("/zh/demo/scbkr"), downloadUrl: scbkrMicrosoftStore.url, sameAs: [scbkrMicrosoftStore.url], subjectOf: { "@type": "SoftwareSourceCode", name: "SCBKR synthetic API example", codeRepository: scbkrExampleUrl, programmingLanguage: "Python" }, author: { "@id": siteUrl("/#person") }, offers: { "@type": "Offer", price: "0", priceCurrency: "TWD", url: scbkrMicrosoftStore.url } },
   ],
 };
 

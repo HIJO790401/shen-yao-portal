@@ -1,0 +1,23 @@
+scope: SCBKR example links and labels
+baseline_github: f126016f78156051a9c9e3f00107a41e38d91fa7
+baseline_sites: 30
+example: https://github.com/HIJO790401/scbkr-local-responsibility-model-synthetic
+example_reviewed_revision: bd8e9deca0d8e09a0213bcd66ed2add960e1017a
+store_product: 9N1SMMBL6J4D
+verification:
+  typecheck: PASS
+  lint: PASS
+  build: PASS
+  tests: 82/82
+  chromium:
+    viewports: [1440x950, 390x844]
+    locales: [zh, en]
+    routes: [products, demo/scbkr, resume]
+    checked_pages: 12
+    stale_destinations: 0
+    horizontal_overflow: 0
+    language_switch: PASS
+    llms_txt: PASS
+    supplemental_read_only: [homepage, contact_form, newsroom, museum_links, studio]
+  build_text_scan: no stale SCBKR destination
+  outside_scope: [CMS writes, D1 changes, R2 changes, DNS, audience, demo behavior]

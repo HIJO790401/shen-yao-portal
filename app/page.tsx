@@ -144,7 +144,7 @@ export default function Home() {
             <p className={styles.sectionKicker}><i aria-hidden="true" /> <Lang zh="關於沉靜流派" en="ABOUT THE STUDIO" /></p>
             <h2><Lang zh="古文明符號 × 數學公式 × 系統架構。" en="ANCIENT SYMBOLS × FORMULAS × SYSTEMS." /></h2>
             <p><Lang zh="我在沉靜流派把符號做成語言、把公式做成責任結構，再把 AI 安全、AI 治理的判斷路徑落成 SCBKR、語意防火牆與 AICC 架構；固定案例 Demo、動畫、音樂與書寫，都是我用不同媒介承擔同一套判斷的方法。" en="At SERENE SCHOOL, I turn symbols into language and formulas into responsibility structures, then make judgment paths for AI safety and AI governance concrete through SCBKR, the Semantic Firewall and AICC architecture. Fixed-case demos, animation, music and writing are different media through which I take responsibility for the same method." /></p>
-            <p><Lang zh="這些不是只停在概念的提案：SCBKR 2.3.1 已在 Microsoft Store 免費上架，系統原始碼與固定案例已公開，論文、文章、音樂動畫與書籍試讀也各自保留可核對的入口。" en="These are not proposals left at the level of concepts: SCBKR 2.3.1 is available free on Microsoft Store, system source and fixed cases are public, and the paper, essays, music-animation work and book previews each retain a traceable entry point." /></p>
+            <p><Lang zh="這些不是只停在概念的提案：SCBKR 2.3.1 已在 Microsoft Store 免費上架，GitHub 提供獨立的 SCBKR 合成 API 範例，論文、文章、音樂動畫與書籍試讀也各自保留可核對的入口。" en="These are not proposals left at the level of concepts: SCBKR 2.3.1 is available free on Microsoft Store, GitHub hosts a separate synthetic SCBKR API example, and the paper, essays, music-animation work and book previews each retain a traceable entry point." /></p>
             <LocalizedLink href="/#founder"><Lang zh="了解更多" en="DISCOVER MORE" /> <span aria-hidden="true">›</span></LocalizedLink>
           </div>
 

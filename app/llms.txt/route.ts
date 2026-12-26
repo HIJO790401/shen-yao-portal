@@ -1,4 +1,4 @@
-import { scbkrMicrosoftStore, siteOrigin, siteUrl } from "../site-config";
+import { scbkrMicrosoftStore, scbkrExampleUrl, siteOrigin, siteUrl } from "../site-config";
 import { gp3027Research, hf2007Research } from "../research-data";
 import { functionContract as fc, historicalFunctionContract as history, baselineFunctionContract as baseline, case13 } from "../function-contract-data";
 
@@ -161,7 +161,7 @@ ${gp3027Research.conference} accepted “${gp3027Research.title}” by ${gp3027R
 - Rule revisions receive source and evidence rechecks at confirmation. Stale or untraceable drafts stop before storage. User signature remains required; VECTOR is recall-only, not formal authority.
 - Installation availability remains subject to Microsoft Store region and device compatibility.
 - The website product film is a separate surface and remains pending the Owner's animation asset.
-- Source evidence: https://github.com/HIJO790401/scbkr-local-responsibility-model
+- Independent offline synthetic API example (Python): ${scbkrExampleUrl}. The Windows application is distributed separately through Microsoft Store.
 
 ## AICC OS candidate
 

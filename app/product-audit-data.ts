@@ -1,5 +1,5 @@
 import { functionContract as fc } from "./function-contract-data";
-import { scbkrMicrosoftStore } from "./site-config";
+import { scbkrMicrosoftStore, scbkrExampleUrl } from "./site-config";
 
 export type ProductStatus = "verified" | "prototype" | "fixed" | "repair" | "deferred";
 
@@ -179,11 +179,11 @@ export const productFamilies: ProductFamily[] = [
         statusEn: "MICROSOFT STORE LIVE · MOTION PENDING",
         actualZh: "公開 2.3.1 FREE Windows 版支援一般聊天與本地 AI 規則治理：輸入經硬路由、模型草擬 S／C／B／K／R、Kernel Validator、使用者修改與簽名後才可編譯至 LOGIC、CORPUS、MEMORY、VECTOR 四庫並回放。2.3.1 新增使用者簽名的確定性規則適用條件與適用狀態收據；相似檢索只提候選，確認時會重查來源與證據。Microsoft Store 免費提供。",
         actualEn: "The public 2.3.1 FREE Windows edition supports general chat and local AI rule governance: hard routing, model-drafted S/C/B/K/R, Kernel validation, user editing and signature precede compilation into LOGIC, CORPUS, MEMORY and recall-only VECTOR with replay. Version 2.3.1 adds user-signed deterministic rule applicability and applicability receipts; similarity retrieves candidates only, and sources and evidence are rechecked at confirmation. Available free on Microsoft Store.",
-        boundaryZh: "公開版不內建模型、API 金鑰或沈耀正式／私人規則包；舊規則若未定義適用觸發條件仍是候選，過期或不可追溯草稿不能入庫。只有使用者能簽名、入庫與啟用規則；模型不能代簽、終裁或自行執行工具，VECTOR 只負責召回候選。",
-        boundaryEn: "The public edition bundles no model, API key or ShenYao official/private rule pack. Legacy rules without applicability triggers remain candidates, and stale or untraceable drafts cannot be stored. Only the user may sign, store and activate rules; the model cannot sign, adjudicate or execute tools autonomously, and VECTOR is recall-only.",
-        motionZh: "正式應用與官網動畫分開：Store 與 Repo 證據入口已啟用；依 Owner 指示，本產品仍不以假動畫取代真實流程。",
-        motionEn: "The released application and website film remain separate: Store and repository evidence are live, while the product still avoids substituting fake motion for its real flow under the Owner's instruction.",
-        repo: "https://github.com/HIJO790401/scbkr-local-responsibility-model",
+        boundaryZh: "GitHub 範例只示範規則比對與工具限制。舊規則若未定義適用觸發條件仍是候選，過期或不可追溯草稿不能入庫。只有使用者能簽名、入庫與啟用規則；模型不能代簽、終裁或自行執行工具，VECTOR 只負責召回候選。",
+        boundaryEn: "The GitHub example illustrates rule matching and tool limits only. Legacy rules without applicability triggers remain candidates, and stale or untraceable drafts cannot be stored. Only the user may sign, store and activate rules; the model cannot sign, adjudicate or execute tools autonomously, and VECTOR is recall-only.",
+        motionZh: "Windows 應用可從 Microsoft Store 取得。GitHub 提供獨立的合成 API 範例。官網動畫暫緩。",
+        motionEn: "Get the Windows app from Microsoft Store. GitHub hosts an independent synthetic API example. The website film remains on hold.",
+        repo: scbkrExampleUrl,
         storeUrl: scbkrMicrosoftStore.url,
       },
       {

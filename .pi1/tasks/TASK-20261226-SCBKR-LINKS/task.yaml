@@ -1,0 +1,10 @@
+task_id: TASK-20261226-SCBKR-LINKS
+owner: 許文耀／沈耀888π
+scope: SCBKR destination and corresponding bilingual labels only
+approval: Save Sites version and publish to the existing production site.
+acceptance:
+  - Link to verified synthetic API example separately from the Store application
+  - Preserve Microsoft Store URL, all demo behavior, CMS, data, domain and audience
+  - Check rendered Chinese and English routes, linked metadata and llms.txt
+  - Test build, desktop and mobile, and recheck production
+cost: No new service or billing authorization

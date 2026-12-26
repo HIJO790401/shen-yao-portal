@@ -4,7 +4,7 @@ import { Lang, LocalizedLink } from "../components/LanguageControl";
 import { gp3027Research } from "../research-data";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { localizedAlternates, scbkrMicrosoftStore, siteUrl } from "../site-config";
+import { localizedAlternates, scbkrMicrosoftStore, scbkrExampleUrl, siteUrl } from "../site-config";
 import { PrintResumeButton } from "./PrintResumeButton";
 import styles from "./resume.module.css";
 
@@ -49,9 +49,9 @@ const engineeringWorks = [
     summaryEn:
       "A free Windows application published on Microsoft Store, integrating owner-signed rules, four-store data structures, rule-pack compilation, permission gates, event replay and local-model interfaces.",
     stack: "PYTHON · FASTAPI · SQLITE · REACT · TYPESCRIPT · TAURI",
-    href: "https://github.com/HIJO790401/scbkr-local-responsibility-model",
-    licenseZh: "Microsoft Store 免費提供；公開原始碼未標示 OSI 授權",
-    licenseEn: "FREE ON MICROSOFT STORE; PUBLIC SOURCE WITH NO OSI LICENSE DECLARED",
+    href: scbkrExampleUrl,
+    licenseZh: "Windows 應用可在 Microsoft Store 免費取得。GitHub 合成範例保留所有權利。",
+    licenseEn: "The Windows app is free on Microsoft Store. All rights reserved for the synthetic GitHub example.",
   },
   {
     number: "02",
@@ -413,8 +413,8 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
             <div>
               <h2 id="engineering-title"><Lang zh="把責任公式，做成能檢查的系統。" en="TURNING RESPONSIBILITY FORMULAS INTO INSPECTABLE SYSTEMS." /></h2>
               <p><Lang
-                zh="我在這裡只列出公開 Repo 能直接支撐的技術、功能與狀態；公開可讀不等於全部採用開源授權，也不等於已進入正式商業部署。"
-                en="I list only the technology, functions and states directly supported by public repositories. Publicly readable source does not automatically mean open-source licensing or production adoption."
+                zh="SCBKR 的 Windows 應用請見 Microsoft Store，GitHub 只提供合成 API 範例。公開可讀不等於全部採用開源授權，也不等於已進入正式商業部署。"
+                en="For SCBKR, Microsoft Store offers the Windows app and GitHub hosts only a synthetic API example. Publicly readable source does not automatically mean open-source licensing or production adoption."
               /></p>
             </div>
           </header>
@@ -431,7 +431,7 @@ export default function ResumePage({ locale = "zh" }: { locale?: "zh" | "en" }) 
                 {work.internal ? <LocalizedLink href={work.href}>
                   <Lang zh="觀看候選架構" en="VIEW CANDIDATE ARCHITECTURE" /><span aria-hidden="true">→</span>
                 </LocalizedLink> : <a href={work.href} target="_blank" rel="noreferrer">
-                  <Lang zh="檢視工程證據" en="INSPECT ENGINEERING EVIDENCE" /><span aria-hidden="true">↗</span>
+                  {work.href === scbkrExampleUrl ? <Lang zh="查看合成 API 範例" en="VIEW SYNTHETIC API EXAMPLE" /> : <Lang zh="檢視工程證據" en="INSPECT ENGINEERING EVIDENCE" />}<span aria-hidden="true">↗</span>
                 </a>}
               </article>
             ))}

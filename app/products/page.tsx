@@ -108,7 +108,7 @@ export default function ProductsPage() {
                 {product.storeUrl && <a href={product.storeUrl} target="_blank" rel="noreferrer"><Lang zh="Microsoft Store 免費取得" en="GET FREE ON MICROSOFT STORE" /> <span>↗</span></a>}
                 {film?.status === "ready" ? <LocalizedLink href={`/demo/${film.slug}`}><Lang zh="觀看固定案例" en="WATCH FIXED CASE" /> <span>▶</span></LocalizedLink> :
                   film ? <LocalizedLink href={`/demo/${film.slug}`}><Lang zh={film.status === "repair" ? "查看修復狀態" : "查看暫緩原因"} en={film.status === "repair" ? "VIEW REPAIR STATE" : "VIEW DEFERRED STATE"} /> <span>→</span></LocalizedLink> : null}
-                <a href={product.repo} target="_blank" rel="noreferrer"><Lang zh="原始碼證據" en="SOURCE EVIDENCE" /> <span>↗</span></a>
+                <a href={product.repo} target="_blank" rel="noreferrer">{product.code === "RG-01" ? <Lang zh="查看合成 API 範例" en="VIEW SYNTHETIC API EXAMPLE" /> : <Lang zh="原始碼證據" en="SOURCE EVIDENCE" />} <span>↗</span></a>
               </div>
               {product.code === "SF-08" && <FunctionContractPlatforms />}
             </article>;

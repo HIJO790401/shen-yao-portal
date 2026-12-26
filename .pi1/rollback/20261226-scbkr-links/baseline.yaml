@@ -1,0 +1,5 @@
+github: f126016f78156051a9c9e3f00107a41e38d91fa7
+sites_version: 30
+sites_commit: 5fedd978c9e17a9b314302114b2441df31b48eb5
+sites_tree: 2124cfeb1fe3ce3eb8054d71e47c6bde8eff4cf0
+recovery: Revert only the scoped link changes. Review destinations before any rollback. Preserve all unrelated work.

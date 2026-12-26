@@ -312,6 +312,15 @@ test("publishes the verified SCBKR Microsoft Store entry without changing AICC o
   const storeProductId = /9N1SMMBL6J4D/i;
   assert.match(siteConfig, storeProductId);
   assert.match(siteConfig, /https:\/\/apps\.microsoft\.com\/detail\/9n1smmbl6j4d/i);
+  const example = "https://github.com/HIJO790401/scbkr-local-responsibility-model-synthetic";
+  assert.ok(siteConfig.includes(example));
+  for (const item of [productData, films, resume, llms]) assert.match(item, /scbkrExampleUrl/);
+  for (const page of [products, demoPage, resume]) {
+    assert.match(page, /查看合成 API 範例/);
+    assert.match(page, /VIEW SYNTHETIC API EXAMPLE/);
+  }
+  assert.match(layout, /sameAs: \[scbkrMicrosoftStore\.url\]/);
+  assert.match(layout, /codeRepository: scbkrExampleUrl/);
   assert.match(homeData, /MICROSOFT STORE｜已上架/);
   assert.match(home, /SCBKR Windows 應用免費取得/);
   assert.match(home, /scbkrMicrosoftStore\.url/);

@@ -1,6 +1,8 @@
 const INTENDED_CANONICAL_FALLBACK = "https://silentschool.studio";
 export const defaultIntroVideoSource = "/media/intro/serene-school-intro.mp4";
 
+export const scbkrExampleUrl = "https://github.com/HIJO790401/scbkr-local-responsibility-model-synthetic";
+
 export const scbkrMicrosoftStore = {
   productId: "9N1SMMBL6J4D",
   title: "SCBKR Responsibility Chain Language Model",
